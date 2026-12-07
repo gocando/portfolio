@@ -87,13 +87,16 @@ export default function ProjectResumeRow({
   terminal,
   reverse = false,
 }: ProjectResumeRowProps) {
+  const hasMedia = Boolean(image || terminal);
+
   return (
     <article
-      className={`grid gap-6 md:gap-8 md:grid-cols-2 items-start mb-10 md:mb-12 ${
-        reverse ? "md:[&>*:first-child]:order-2" : ""
+      className={`grid gap-6 md:gap-8 items-start mb-10 md:mb-12 ${hasMedia ? "md:grid-cols-2" : ""} ${
+        hasMedia && reverse ? "md:[&>*:first-child]:order-2" : ""
       }`}
     >
-      {/* Media */}
+      {/* Media (only when there is a real screenshot or an explicit cover) */}
+      {hasMedia && (
       <div className="card p-3 overflow-hidden group flex flex-col gap-3">
         {image ? (
           <figure>
@@ -131,6 +134,7 @@ export default function ProjectResumeRow({
           </figure>
         ))}
       </div>
+      )}
 
       {/* Text */}
       <div className="card p-6 md:p-8 text-left">
@@ -140,7 +144,7 @@ export default function ProjectResumeRow({
         </div>
         {meta && <p className="mt-1 text-sm text-white/50">{meta}</p>}
 
-        {description && <p className="mt-4 text-white/75 leading-relaxed">{description}</p>}
+        {description && <p className="mt-4 text-white/75 leading-relaxed max-w-3xl">{description}</p>}
 
         {contributions && contributions.length > 0 && (
           <div className="mt-5">
@@ -151,8 +155,10 @@ export default function ProjectResumeRow({
           </div>
         )}
 
+        {groups.length > 0 && (
+        <div className={`mt-5 grid gap-4 ${hasMedia ? "" : "lg:grid-cols-3"}`}>
         {groups.map((g) => (
-          <div key={g.title} className="mt-5 rounded-2xl border border-white/10 bg-black/25 p-4">
+          <div key={g.title} className="rounded-2xl border border-white/10 bg-black/25 p-4">
             <h4 className="font-semibold mb-2 text-white">{g.title}</h4>
             <BulletList items={g.bullets} />
             {g.stack && g.stack.length > 0 && (
@@ -164,6 +170,8 @@ export default function ProjectResumeRow({
             )}
           </div>
         ))}
+        </div>
+        )}
 
         {bullets.length > 0 && (
         <div className="mt-5">
@@ -172,7 +180,9 @@ export default function ProjectResumeRow({
               {bulletsTitle}
             </h4>
           )}
-          <BulletList items={bullets} />
+          <div className={hasMedia ? "" : "max-w-4xl"}>
+            <BulletList items={bullets} />
+          </div>
         </div>
         )}
 

@@ -232,17 +232,6 @@ const PROJECTS: ProjectDef[] = [
         meta="University of Florida · Gainesville, FL"
         description="End-to-end penetration test of a simulated enterprise network, from reconnaissance and web application testing through Active Directory compromise and a formal findings report."
         bulletsTitle="Key accomplishments"
-        terminal={{
-          title: "engagement-summary",
-          lines: [
-            ["recon", "service enumeration with Nmap"],
-            ["web", "app testing with Burp Suite & ffuf"],
-            ["ad enum", "BloodHound & Impacket"],
-            ["privesc", "Pass the Hash → DCSync"],
-            ["result", "Domain Administrator access"],
-            ["report", "15+ documented findings"],
-          ],
-        }}
         bullets={[
           "Conducted reconnaissance, service enumeration, and web application testing across a simulated enterprise network using Nmap, Burp Suite, and ffuf.",
           "Enumerated Active Directory with BloodHound and Impacket, achieving Domain Administrator access through privilege escalation, Pass the Hash, and DCSync.",
@@ -258,21 +247,10 @@ const PROJECTS: ProjectDef[] = [
     categories: ["cyber"],
     node: (
       <ProjectResumeRow
-        reverse
         title="Enterprise Security & System Hardening Labs"
         subtitle="Blue Team · Hardening · Vulnerability Management"
         meta="University of Florida · Cybersecurity Specialization"
         description="Hands-on labs from my cybersecurity specialization covering centralized logging, secure remote access, and vulnerability assessment."
-        terminal={{
-          title: "hardening-labs",
-          lines: [
-            ["logging", "rsyslog / syslog → central server"],
-            ["sources", "AD, database & file-sharing servers"],
-            ["control", "CIS Control 8: Audit Log Mgmt"],
-            ["ssh", "OpenSSH config & auth review"],
-            ["vulns", "Nessus scans → remediation"],
-          ],
-        }}
         groups={[
           {
             title: "Centralized Logging & Security Monitoring",
