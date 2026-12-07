@@ -104,6 +104,7 @@ type Job = {
   place: string;
   dates: string;
   current?: boolean;
+  compact?: boolean; // shorter, de-emphasized entry
   bullets: string[];
 };
 
@@ -135,11 +136,9 @@ const JOBS: Job[] = [
     org: "Ocando & Tiniacos Insurance",
     place: "Orlando, FL",
     dates: "May 2022 – Present",
-    current: true,
+    compact: true,
     bullets: [
-      "Managed a portfolio of more than 30 clients by evaluating risk and recommending appropriate insurance coverage.",
-      "Maintained confidential client records while ensuring accurate documentation and regulatory compliance.",
-      "Explained policy options in English and Spanish to help clients make informed coverage decisions.",
+      "Managed 30+ client accounts, maintaining confidential records and regulatory compliance, and explained coverage options in English and Spanish.",
     ],
   },
 ];
@@ -253,43 +252,98 @@ const PROJECTS: ProjectDef[] = [
     ),
   },
   {
-    key: "codepath",
+    key: "labs",
     categories: ["cyber"],
     node: (
       <ProjectResumeRow
         reverse
+        title="Enterprise Security & System Hardening Labs"
+        subtitle="Blue Team · Hardening · Vulnerability Management"
+        meta="University of Florida · Cybersecurity Specialization"
+        description="Hands-on labs from my cybersecurity specialization covering centralized logging, secure remote access, and vulnerability assessment."
+        terminal={{
+          title: "hardening-labs",
+          lines: [
+            ["logging", "rsyslog / syslog → central server"],
+            ["sources", "AD, database & file-sharing servers"],
+            ["control", "CIS Control 8: Audit Log Mgmt"],
+            ["ssh", "OpenSSH config & auth review"],
+            ["vulns", "Nessus scans → remediation"],
+          ],
+        }}
+        groups={[
+          {
+            title: "Centralized Logging & Security Monitoring",
+            bullets: [
+              "Configured a centralized logging environment using rsyslog and syslog.",
+              "Centralized logs from Active Directory, database, and file-sharing servers.",
+              "Implemented centralized log collection aligned with CIS Control 8: Audit Log Management.",
+            ],
+            stack: ["Syslog", "rsyslog", "Windows", "Linux", "Active Directory"],
+          },
+          {
+            title: "SSH Hardening",
+            bullets: [
+              "Secured SSH access and reduced the attack surface of a Linux system.",
+              "Reviewed secure configurations and authentication practices.",
+            ],
+            stack: ["Linux", "OpenSSH", "Bash"],
+          },
+          {
+            title: "Vulnerability Assessment",
+            bullets: [
+              "Conducted vulnerability assessment exercises using Nessus.",
+              "Reviewed identified vulnerabilities, assessed their security implications, and explored remediation recommendations.",
+            ],
+            stack: ["Nessus", "Vulnerability Management", "Risk Assessment"],
+          },
+        ]}
+        bullets={[]}
+        links={[]}
+      />
+    ),
+  },
+  {
+    key: "codepath",
+    categories: ["cyber"],
+    node: (
+      <ProjectResumeRow
         title="SIEM Monitoring & Incident Investigation"
         subtitle="CodePath CYB102"
         meta="CodePath · Cybersecurity (CYB102)"
-        description="Hands-on blue-team labs investigating simulated security incidents: SIEM analysis in Splunk, dashboard building, and network traffic analysis in Wireshark."
+        description="Hands-on blue-team coursework investigating simulated security incidents: SIEM analysis in Splunk, network traffic analysis in Wireshark, and network monitoring of live system activity."
+        image="/codepath-ipv4-dashboard.png"
+        imageAlt="Network monitoring dashboard showing IPv4 packets, errors, and UDP traffic"
+        imageCaption="Network monitoring dashboard: IPv4 packets, errors & UDP traffic (CYB102 coursework)"
+        imageFit="contain"
+        gallery={[
+          {
+            src: "/codepath-tcp-sockets.png",
+            alt: "Network monitoring dashboard showing TCP socket counts and TCP socket memory over time",
+            caption: "Network monitoring dashboard: TCP socket activity & socket memory (CYB102 coursework)",
+          },
+        ]}
         bulletsTitle="Key accomplishments"
-        terminal={{
-          title: "cyb102-labs",
-          lines: [
-            ["siem", "Splunk SPL across auth & web logs"],
-            ["dashboards", "authentication event visualizations"],
-            ["traffic", "network analysis with Wireshark"],
-            ["framework", "NIST Incident Response"],
-          ],
-        }}
         bullets={[
           "Investigated simulated security incidents across multiple authentication and web server log datasets using Splunk SPL within a SIEM environment.",
           "Built Splunk dashboards to visualize authentication events and support log analysis during simulated incident investigations.",
           "Analyzed network traffic with Wireshark as part of security investigations.",
+          "Monitored IPv4 traffic and TCP socket activity on network monitoring dashboards.",
           "Applied the NIST Incident Response Framework to investigate, analyze, and document simulated security events.",
         ]}
-        stack={["Splunk", "SPL", "Wireshark", "SIEM", "Log Analysis", "NIST IR"]}
+        stack={["Splunk", "SPL", "SIEM", "Wireshark", "Network Traffic Analysis", "Network Monitoring", "NIST IR"]}
         links={[]}
       />
     ),
   },
   {
     key: "agc",
-    categories: ["cyber", "software"],
+    categories: ["software"],
     node: (
       <ProjectResumeRow
+        reverse
         title="AGC ProPack"
-        subtitle="Senior Design · Secure Application Development"
+        subtitle="Senior Design · Full-Stack Web App"
         meta="University of Florida · Spring 2026 · Team of 3"
         description="A warehouse and shipment management web app that lets a company organize packages, track warehouse receipts, manage storage locations, and handle shipping and billing in one system."
         image="/agc-propack.jpg"
@@ -315,7 +369,6 @@ const PROJECTS: ProjectDef[] = [
     categories: ["software"],
     node: (
       <ProjectResumeRow
-        reverse
         title="The Gamer Journal"
         subtitle="MEAN Stack"
         image="/GamerTracker.jpg"
@@ -334,6 +387,7 @@ const PROJECTS: ProjectDef[] = [
     categories: ["software"],
     node: (
       <ProjectResumeRow
+        reverse
         title="littleC"
         subtitle="C++"
         image="/littleC.png"
@@ -355,7 +409,6 @@ const PROJECTS: ProjectDef[] = [
     categories: ["software"],
     node: (
       <ProjectResumeRow
-        reverse
         title="Minesweeper Game"
         subtitle="C++"
         image="/Minesweeper.png"
@@ -565,15 +618,15 @@ export default function Portfolio() {
                     j.current ? "bg-emerald-400 shadow-[0_0_12px] shadow-emerald-400/70" : "bg-cyan-400/70"
                   }`}
                 />
-                <div className="card p-6 md:p-7">
+                <div className={`card ${j.compact ? "p-5 opacity-90" : "p-6 md:p-7"}`}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <h3 className="text-xl md:text-2xl font-semibold">{j.role}</h3>
+                    <h3 className={`${j.compact ? "text-lg" : "text-xl md:text-2xl"} font-semibold`}>{j.role}</h3>
                     <span className="font-mono text-sm text-cyan-300/80">{j.dates}</span>
                   </div>
                   <p className="mt-1 text-white/60">
                     {j.org} · {j.place}
                   </p>
-                  <ul className="mt-4 space-y-2 text-white/80">
+                  <ul className={`${j.compact ? "mt-3 text-sm text-white/70" : "mt-4 text-white/80"} space-y-2`}>
                     {j.bullets.map((b) => (
                       <li key={b} className="flex gap-3">
                         <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/80" />

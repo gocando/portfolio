@@ -18,6 +18,10 @@ type ProjectResumeRowProps = {
   links: Link[];
   image?: string;             // real screenshot path in /public
   imageAlt?: string;
+  imageCaption?: string;      // label shown under the cover image
+  imageFit?: "cover" | "contain"; // contain = show whole screenshot (dashboards)
+  gallery?: { src: string; alt: string; caption: string }[]; // extra screenshots
+  groups?: { title: string; bullets: string[]; stack?: string[] }[]; // e.g. several labs in one card
   terminal?: TerminalCover;   // text cover when no screenshot exists yet
   reverse?: boolean;          // flip media/text
 };
@@ -30,7 +34,7 @@ const Tag: React.FC<React.PropsWithChildren> = ({ children }) => (
 
 function Terminal({ cover }: { cover: TerminalCover }) {
   return (
-    <div className="h-full min-h-[280px] md:min-h-[360px] rounded-2xl bg-[#05080b] border border-white/5 overflow-hidden flex flex-col">
+    <div className="min-h-[280px] md:min-h-[360px] rounded-2xl bg-[#05080b] border border-white/5 overflow-hidden flex flex-col">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-300/70" />
@@ -76,6 +80,10 @@ export default function ProjectResumeRow({
   links,
   image,
   imageAlt,
+  imageCaption,
+  imageFit = "cover",
+  gallery = [],
+  groups = [],
   terminal,
   reverse = false,
 }: ProjectResumeRowProps) {
@@ -86,14 +94,25 @@ export default function ProjectResumeRow({
       }`}
     >
       {/* Media */}
-      <div className="card p-3 overflow-hidden group flex flex-col justify-center">
+      <div className="card p-3 overflow-hidden group flex flex-col justify-center gap-3">
         {image ? (
-          <img
-            src={image}
-            alt={imageAlt ?? `${title} preview`}
-            loading="lazy"
-            className="w-full h-[280px] md:h-[360px] object-cover object-top rounded-2xl transition duration-500 group-hover:scale-[1.02]"
-          />
+          <figure>
+            <a href={image} target="_blank" rel="noreferrer" title="Open full-size screenshot">
+              <img
+                src={image}
+                alt={imageAlt ?? `${title} preview`}
+                loading="lazy"
+                className={`w-full rounded-2xl transition duration-500 ${
+                  imageFit === "contain"
+                    ? "h-auto bg-black/40"
+                    : "h-[280px] md:h-[360px] object-cover object-top group-hover:scale-[1.02]"
+                }`}
+              />
+            </a>
+            {imageCaption && (
+              <figcaption className="mt-2 px-1 font-mono text-xs text-white/50">{imageCaption}</figcaption>
+            )}
+          </figure>
         ) : terminal ? (
           <Terminal cover={terminal} />
         ) : (
@@ -101,6 +120,15 @@ export default function ProjectResumeRow({
             <div className="text-center text-white/70 text-sm">Screenshot coming soon</div>
           </div>
         )}
+
+        {gallery.map((g) => (
+          <figure key={g.src} className="mt-2">
+            <a href={g.src} target="_blank" rel="noreferrer" title="Open full-size screenshot">
+              <img src={g.src} alt={g.alt} loading="lazy" className="w-full h-auto rounded-2xl bg-black/40" />
+            </a>
+            <figcaption className="mt-2 px-1 font-mono text-xs text-white/50">{g.caption}</figcaption>
+          </figure>
+        ))}
       </div>
 
       {/* Text */}
@@ -122,6 +150,21 @@ export default function ProjectResumeRow({
           </div>
         )}
 
+        {groups.map((g) => (
+          <div key={g.title} className="mt-5 rounded-2xl border border-white/10 bg-black/25 p-4">
+            <h4 className="font-semibold mb-2 text-white">{g.title}</h4>
+            <BulletList items={g.bullets} />
+            {g.stack && g.stack.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {g.stack.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+
+        {bullets.length > 0 && (
         <div className="mt-5">
           {bulletsTitle && (
             <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-300/80 mb-2">
@@ -130,6 +173,7 @@ export default function ProjectResumeRow({
           )}
           <BulletList items={bullets} />
         </div>
+        )}
 
         {stack.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-2">
