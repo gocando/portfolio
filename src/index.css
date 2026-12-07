@@ -24,7 +24,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; color: #fff; }
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; color: #fff; }
+}
 
 ::selection { background: rgba(34, 211, 238, 0.3); color: #fff; }
 
@@ -135,4 +137,29 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; color: #
     transition: none !important;
   }
   .card-hover:hover { transform: none; }
+}
+
+/* ---------- Hero illustration ---------- */
+.hero-visual .hv-spin,
+.hero-visual .hv-spin-rev,
+.hero-visual .hv-sweep {
+  transform-box: view-box;
+  transform-origin: 260px 260px;
+}
+.hero-visual .hv-spin { animation: hv-rotate 90s linear infinite; }
+.hero-visual .hv-spin-rev { animation: hv-rotate 60s linear infinite reverse; }
+.hero-visual .hv-sweep { animation: hv-rotate 14s linear infinite; }
+.hero-visual .hv-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hv-pulse 4.2s ease-out infinite;
+}
+@keyframes hv-rotate { to { transform: rotate(360deg); } }
+@keyframes hv-pulse {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .hv-sweep { display: none; }
+  .hero-visual .hv-pulse { opacity: 0.25; }
 }

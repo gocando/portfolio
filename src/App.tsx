@@ -1,13 +1,11 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import ScrollProgress from "./components/ScrollProgress";
 import useSectionObserver from "./useSectionObserver";
 import ProjectCard from "./components/ProjectCard";
 import { PROJECTS, type Category } from "./data/projects";
 import { Reveal } from "./utils/Reveal";
-
-// three.js is heavy: load the hero background separately so content renders first
-const StarBack = lazy(() => import("./components/StarBack"));
+import HeroVisual from "./components/HeroVisual";
 
 /* ---------- Contact details ---------- */
 const EMAIL = "gree1819@gmail.com";
@@ -170,58 +168,88 @@ const SKILLS: { title: string; accent?: boolean; items: string[] }[] = [
   { title: "Languages Spoken", items: ["Spanish (native)", "English (fluent)", "French (intermediate)"] },
 ];
 
-/* ---------- Contact helpers ---------- */
-function CopyEmailButton({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<number | null>(null);
+/* ---------- Icons (inline, decorative) ---------- */
+const ico = "h-[18px] w-[18px] shrink-0";
+const Icon = {
+  mail: (
+    <svg viewBox="0 0 24 24" className={ico} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 6.5 8.5 6 8.5-6" />
+    </svg>
+  ),
+  linkedin: (
+    <svg viewBox="0 0 24 24" className={ico} fill="currentColor" aria-hidden>
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.46h-4v-5.73c0-1.37-.03-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03v5.83h-4v-12Z" />
+    </svg>
+  ),
+  github: (
+    <svg viewBox="0 0 24 24" className={ico} fill="currentColor" aria-hidden>
+      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+    </svg>
+  ),
+  file: (
+    <svg viewBox="0 0 24 24" className={ico} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+      <path d="M14 3v5h5M9 13h6M9 17h6" />
+    </svg>
+  ),
+  pin: (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </svg>
+  ),
+  copy: (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+    </svg>
+  ),
+  check: (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  ),
+};
 
+function CopyEmail({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+    } catch {
+      /* clipboard blocked: the address is still visible to copy by hand */
     } finally {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopied(false), 1400);
+      if (timer.current) window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1600);
     }
   };
-
   return (
-    <button onClick={copy} className="btn btn-ghost relative text-sm">
-      <span className="font-mono text-white/60">{email}</span>
-      <span className="text-white/25">·</span>
-      {copied ? "Copied" : "Copy"}
+    <div className="inline-flex items-center gap-2 sm:gap-3 max-w-full">
+      <a
+        href={`mailto:${email}`}
+        className="font-display text-xl sm:text-2xl md:text-[28px] font-medium text-white hover:text-cyan-200 transition-colors break-all"
+      >
+        {email}
+      </a>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? "Email copied" : "Copy email address"}
+        title={copied ? "Copied" : "Copy email"}
+        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-colors ${
+          copied
+            ? "border-emerald-400/50 text-emerald-300"
+            : "border-white/[0.1] text-white/55 hover:border-cyan-400/50 hover:text-cyan-200"
+        }`}
+      >
+        {copied ? Icon.check : Icon.copy}
+      </button>
       <span aria-live="polite" className="sr-only">
         {copied ? "Email copied to clipboard" : ""}
       </span>
-    </button>
-  );
-}
-
-function QuickMail({ to }: { to: string }) {
-  const [subject, setSubject] = useState("Let's work together");
-  const [body, setBody] = useState("Hi Grecia, I'd love to talk about...");
-  const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const field =
-    "w-full rounded-lg bg-[#080b0f] border border-white/[0.08] focus:border-cyan-400/70 outline-none px-4 py-3 text-[15px] transition-colors";
-
-  return (
-    <div className="card p-6 md:p-7">
-      <h3 className="text-lg font-semibold">Quick mail</h3>
-      <p className="text-white/50 text-sm mt-1 mb-5">Opens your mail app.</p>
-
-      <label htmlFor="qm-subject" className="block text-sm text-white/60 mb-1.5">
-        Subject
-      </label>
-      <input id="qm-subject" value={subject} onChange={(e) => setSubject(e.target.value)} className={`${field} mb-4`} />
-
-      <label htmlFor="qm-body" className="block text-sm text-white/60 mb-1.5">
-        Message
-      </label>
-      <textarea id="qm-body" value={body} onChange={(e) => setBody(e.target.value)} rows={6} className={`${field} mb-5`} />
-
-      <a href={mailto} className="btn btn-secondary">
-        Open in Mail →
-      </a>
     </div>
   );
 }
@@ -302,47 +330,78 @@ export default function Portfolio() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen">
         <ScrollProgress />
-        <Suspense fallback={null}>
-          <StarBack visible={active === "home"} />
-        </Suspense>
         <Nav active={active} />
 
         <main>
           {/* HOME */}
-          <section id="home" className="relative min-h-[100svh] grid place-items-center text-center px-5">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="relative z-10 max-w-3xl"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-white/70 mb-8">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Open to cybersecurity opportunities
-              </span>
-              <h1 className="text-[44px] leading-[1.05] sm:text-6xl md:text-7xl font-semibold">
-                Hi, I'm <span className="text-gradient">Grecia Ocando</span>.
-              </h1>
-              <p className="mt-6 text-lg md:text-2xl text-white/85">
-                <span className="block sm:inline">Computer Science Graduate</span>
-                <span aria-hidden className="hidden sm:inline mx-3 text-white/25">|</span>
-                <span className="block sm:inline text-cyan-200">Defensive Cybersecurity</span>
-              </p>
-              <p className="mt-4 font-mono text-[12px] sm:text-[13px] md:text-sm text-white/45 cursor text-balance">
-                soc analysis · threat detection · incident response
-              </p>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                <a href="#projects" className="btn btn-primary">
-                  View my work
-                </a>
-                <a href={RESUME} target="_blank" rel="noreferrer" className="btn btn-secondary">
-                  Resume
-                </a>
-                <a href="#contact" className="btn btn-link">
-                  Get in touch →
-                </a>
+          <section id="home" className="relative overflow-hidden pt-28 md:pt-32 pb-14 md:pb-20 lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center">
+            <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+              <div className="grid items-center gap-10 lg:gap-4 lg:grid-cols-[1.3fr_1fr]">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  className="text-center lg:text-left"
+                >
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-white/70 mb-7">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Open to cybersecurity opportunities
+                  </span>
+                  <p className="text-lg md:text-xl text-white/60">Hello, I'm</p>
+                  <h1 className="mt-1 text-[46px] leading-[1.02] sm:text-6xl md:text-[76px] font-bold text-cyan-300 tracking-tight">
+                    Grecia Ocando
+                  </h1>
+                  <p className="mt-6 text-lg md:text-[22px] text-white/85">
+                    <span className="block sm:inline whitespace-nowrap">Computer Science Graduate</span>
+                    <span aria-hidden className="hidden sm:inline mx-3 text-white/25">|</span>
+                    <span className="block sm:inline whitespace-nowrap text-cyan-200">Defensive Cybersecurity</span>
+                  </p>
+                  <p className="mt-4 font-mono text-[12px] sm:text-[13px] md:text-sm text-white/45 cursor text-balance">
+                    soc analysis · threat detection · incident response
+                  </p>
+                  <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="#projects" className="btn btn-primary">
+                      View my work
+                    </a>
+                    <a href={RESUME} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                      Resume
+                    </a>
+                    <a href="#contact" className="btn btn-link">
+                      Get in touch →
+                    </a>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.9, ease: "easeOut", delay: 0.15 }}
+                  className="mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[500px]"
+                >
+                  <HeroVisual className="w-full h-auto" />
+                </motion.div>
               </div>
-            </motion.div>
+
+              {/* Info strip */}
+              <motion.dl
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
+                className="mt-12 lg:mt-16 grid sm:grid-cols-3 rounded-2xl border border-white/[0.07] bg-[#0b0f14]/70 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06]"
+              >
+                {[
+                  ["Degree", "B.S. Computer Science, University of Florida", "Cum Laude · May 2026"],
+                  ["Focus", "Defensive Cybersecurity", "SOC analysis · threat detection · IR"],
+                  ["Certification", "CompTIA Security+", "Currently preparing"],
+                ].map(([k, v, sub]) => (
+                  <div key={k} className="px-5 py-4 md:px-6 md:py-5 text-left">
+                    <dt className="label text-[11px]">{k}</dt>
+                    <dd className="mt-1.5 text-[15px] text-white/90 leading-snug">{v}</dd>
+                    <dd className="mt-0.5 text-[13px] text-white/45">{sub}</dd>
+                  </div>
+                ))}
+              </motion.dl>
+            </div>
           </section>
 
           {/* ABOUT */}
@@ -428,14 +487,25 @@ export default function Portfolio() {
                   <span
                     aria-hidden
                     className={`absolute -left-[5px] top-7 h-2.5 w-2.5 rounded-full ring-4 ring-[#080b0f] ${
-                      j.current ? "bg-cyan-400" : "bg-white/25"
+                      j.current ? "bg-emerald-400 shadow-[0_0_12px_2px] shadow-emerald-400/60" : "bg-white/25"
                     }`}
                   />
                   <Reveal>
-                    <div className={`card card-hover ${j.compact ? "p-5" : "p-6 md:p-7"}`}>
+                    <div
+                      className={`card card-hover ${j.compact ? "p-5" : "p-6 md:p-7"} ${
+                        j.current ? "border-emerald-400/25" : ""
+                      }`}
+                    >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <h3 className={`${j.compact ? "text-lg" : "text-xl"} font-semibold`}>{j.role}</h3>
-                        <span className="font-mono text-xs text-white/45">{j.dates}</span>
+                        <h3 className={`${j.compact ? "text-lg" : "text-xl"} font-semibold flex items-center gap-2.5`}>
+                          {j.role}
+                          {j.current && (
+                            <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 font-sans text-[11px] font-medium text-emerald-300">
+                              Current
+                            </span>
+                          )}
+                        </h3>
+                        <span className={`font-mono text-xs ${j.current ? "text-emerald-300/80" : "text-white/45"}`}>{j.dates}</span>
                       </div>
                       <p className="mt-1 text-sm text-white/50">
                         {j.org} · {j.place}
@@ -540,44 +610,60 @@ export default function Portfolio() {
           </Section>
 
           {/* CONTACT */}
-          <Section id="contact">
-            <Heading index="06" label="contact" title="Get in touch" />
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-              <Reveal>
-                <div>
-                  <p className="text-white/70 text-[17px] leading-relaxed mb-7">
-                    I'm looking for opportunities in defensive security and SOC analysis. If you're hiring, want to
-                    collaborate, or just want to say hi, my inbox is open.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <a className="btn btn-primary" href={`mailto:${EMAIL}`}>
-                      Email me
-                    </a>
-                    <a className="btn btn-secondary" href={LINKEDIN} target="_blank" rel="noreferrer">
-                      LinkedIn
-                    </a>
-                    <a className="btn btn-secondary" href={GITHUB} target="_blank" rel="noreferrer">
-                      GitHub
-                    </a>
-                    <a className="btn btn-secondary" href={RESUME} target="_blank" rel="noreferrer">
-                      Resume
-                    </a>
-                  </div>
-                  <div className="mt-5">
-                    <CopyEmailButton email={EMAIL} />
-                  </div>
-                </div>
-              </Reveal>
+          <section id="contact" className="scroll-mt-16 pt-12 md:pt-16 pb-16 md:pb-20">
+            <Reveal>
+              <div className="mx-auto max-w-2xl px-5 sm:px-6 text-center">
+                <p className="font-mono text-xs text-cyan-300/70">
+                  <span className="text-white/30">06 /</span> contact
+                </p>
+                <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1 text-[12px] text-emerald-200/90">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Open to opportunities
+                </span>
+                <h2 className="mt-5 text-4xl md:text-5xl font-semibold">Let's connect.</h2>
+                <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-white/60">
+                  I'm looking for opportunities in defensive cybersecurity and SOC analysis, and I'm always happy to
+                  meet people in the field. Whether it's a role, a collaboration, or just a hello, I'd love to hear
+                  from you.
+                </p>
 
-              <Reveal delay={0.08}>
-                <QuickMail to={EMAIL} />
-              </Reveal>
-            </div>
-          </Section>
+                <div className="mt-8">
+                  <CopyEmail email={EMAIL} />
+                </div>
+
+                <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+                  {[
+                    ["Email", `mailto:${EMAIL}`, Icon.mail, false],
+                    ["LinkedIn", LINKEDIN, Icon.linkedin, true],
+                    ["GitHub", GITHUB, Icon.github, true],
+                    ["Resume", RESUME, Icon.file, true],
+                  ].map(([label, href, icon, external]) => (
+                    <a
+                      key={label as string}
+                      href={href as string}
+                      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                      className="group inline-flex items-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.02] px-4 py-2.5 text-sm text-white/75 transition-colors hover:border-cyan-400/45 hover:text-white"
+                    >
+                      <span className="text-white/50 transition-colors group-hover:text-cyan-300">{icon as React.ReactNode}</span>
+                      {label as string}
+                    </a>
+                  ))}
+                </div>
+
+                <p className="mt-8 inline-flex items-center gap-1.5 text-sm text-white/45">
+                  {Icon.pin}
+                  Orlando, Florida
+                </p>
+              </div>
+            </Reveal>
+          </section>
         </main>
 
-        <footer className="border-t border-white/[0.06] py-8 text-center text-sm text-white/40">
-          © {new Date().getFullYear()} Grecia Ocando · <span className="font-mono">greciaocando.com</span>
+        <footer className="border-t border-white/[0.06]">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 sm:px-6 py-6 text-[13px] text-white/40 sm:flex-row">
+            <p>© {new Date().getFullYear()} Grecia Ocando</p>
+            <p>Designed &amp; developed by me.</p>
+          </div>
         </footer>
       </div>
     </MotionConfig>

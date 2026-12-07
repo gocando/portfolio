@@ -8,6 +8,8 @@ export type Project = {
   title: string;
   subtitle: string;
   meta?: string;
+  /** Extra context shown in the details pop-up (e.g. term, team size). */
+  context?: string;
   /** One-line summary shown on the collapsed card. */
   summary: string;
   /** Real screenshots: the first is the card cover. */
@@ -56,7 +58,8 @@ export const PROJECTS: Project[] = [
     categories: ["cyber"],
     title: "Enterprise Security & System Hardening Labs",
     subtitle: "Blue Team · Hardening · Vulnerability Management",
-    meta: "University of Florida · Cybersecurity Specialization",
+    meta: "University of Florida · Gainesville, FL",
+    context: "Cybersecurity Specialization labs",
     summary:
       "Hands-on labs from my cybersecurity specialization covering centralized logging, secure remote access, and vulnerability assessment.",
     terminal: {
@@ -135,7 +138,8 @@ export const PROJECTS: Project[] = [
     categories: ["cyber", "software"],
     title: "AGC ProPack",
     subtitle: "Senior Design · Secure Full-Stack Web App",
-    meta: "University of Florida · Spring 2026 · Team of 3",
+    meta: "University of Florida · Gainesville, FL",
+    context: "Senior Design · Spring 2026 · Team of 3",
     summary:
       "A warehouse and shipment management web app that lets a company organize packages, track warehouse receipts, manage storage locations, and handle shipping and billing in one system.",
     shots: [
