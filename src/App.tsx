@@ -6,10 +6,16 @@ import useSectionObserver from "./useSectionObserver";
 import ProjectResumeRow from "./components/ProjectRow";
 import { Reveal } from "./utils/Reveal";
 
+/* ---------- Contact details ---------- */
+const EMAIL = "gree1819@gmail.com";
+const GITHUB = "https://github.com/gocando";
+const LINKEDIN = "https://www.linkedin.com/in/greciaocando";
+const RESUME = "/Grecia_Ocando_Resume.pdf";
+
 /* ---------- Reusable layout ---------- */
 type SectionProps = { id: string; className?: string; children: React.ReactNode };
 const Section: React.FC<SectionProps> = ({ id, className = "", children }) => (
-  <section id={id} className={`min-h-screen py-24 md:py-32 scroll-mt-16 ${className}`}>
+  <section id={id} className={`py-24 md:py-32 scroll-mt-16 ${className}`}>
     <div className="relative z-10 container mx-auto px-6 max-w-6xl">{children}</div>
   </section>
 );
@@ -32,9 +38,10 @@ function Heading({ index, label, title }: { index: string; label: string; title:
 const NAV_ITEMS = [
   ["Home", "home"],
   ["About", "about"],
-  ["Skills", "skills"],
-  ["Coursework", "coursework"],
+  ["Experience", "experience"],
   ["Projects", "projects"],
+  ["Skills", "skills"],
+  ["Education", "education"],
   ["Contact", "contact"],
 ] as const;
 
@@ -47,9 +54,7 @@ function Nav({ active }: { active: string }) {
             key={id}
             href={`#${id}`}
             className={`whitespace-nowrap px-3 py-1.5 rounded-full transition ${
-              active === id
-                ? "bg-cyan-400/15 text-cyan-100"
-                : "text-white/65 hover:text-white"
+              active === id ? "bg-cyan-400/15 text-cyan-100" : "text-white/65 hover:text-white"
             }`}
           >
             {label}
@@ -69,13 +74,15 @@ function SkillGroup({
   title,
   items,
   accent = false,
+  wide = false,
 }: {
   title: string;
   items: string[];
   accent?: boolean;
+  wide?: boolean;
 }) {
   return (
-    <div className={`card p-6 ${accent ? "md:col-span-2" : ""}`}>
+    <div className={`card p-6 ${wide ? "md:col-span-2" : ""}`}>
       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
         {accent && <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px] shadow-emerald-400" />}
         {title}
@@ -91,7 +98,53 @@ function SkillGroup({
   );
 }
 
-function CopyEmailButton({ email = "contact@grecia.dev" }) {
+type Job = {
+  role: string;
+  org: string;
+  place: string;
+  dates: string;
+  current?: boolean;
+  bullets: string[];
+};
+
+const JOBS: Job[] = [
+  {
+    role: "Technology Associate",
+    org: "Osceola Tech Library",
+    place: "Kissimmee, FL",
+    dates: "September 2026 – Present",
+    current: true,
+    bullets: [
+      "Provide frontline technical assistance to patrons using computers, devices, digital resources, and library technology.",
+      "Set up and troubleshoot new technology and equipment while following established operational procedures.",
+      "Explain technical concepts and solutions clearly to users with varying levels of technical experience.",
+    ],
+  },
+  {
+    role: "Teaching Assistant, Database Systems",
+    org: "University of Florida",
+    place: "Gainesville, FL",
+    dates: "May 2025 – December 2025",
+    bullets: [
+      "Supported students in a 200+ student database systems course by troubleshooting SQL queries and database design during weekly office hours.",
+      "Guided students through SQL query and schema issues while collaborating with faculty and teaching assistants to support course operations.",
+    ],
+  },
+  {
+    role: "Insurance Agent",
+    org: "Ocando & Tiniacos Insurance",
+    place: "Orlando, FL",
+    dates: "May 2022 – Present",
+    current: true,
+    bullets: [
+      "Managed a portfolio of more than 30 clients by evaluating risk and recommending appropriate insurance coverage.",
+      "Maintained confidential client records while ensuring accurate documentation and regulatory compliance.",
+      "Explained policy options in English and Spanish to help clients make informed coverage decisions.",
+    ],
+  },
+];
+
+function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -125,13 +178,11 @@ function CopyEmailButton({ email = "contact@grecia.dev" }) {
   );
 }
 
-function QuickMail({ to = "contact@grecia.dev" }) {
+function QuickMail({ to }: { to: string }) {
   const [subject, setSubject] = useState("Let's work together");
   const [body, setBody] = useState("Hi Grecia, I'd love to talk about...");
 
-  const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-    body
-  )}`;
+  const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
     <div className="card p-6 md:p-8">
@@ -165,6 +216,210 @@ function QuickMail({ to = "contact@grecia.dev" }) {
   );
 }
 
+/* ---------- Projects ---------- */
+type Category = "cyber" | "software";
+type ProjectDef = { key: string; categories: Category[]; node: React.ReactNode };
+
+const PROJECTS: ProjectDef[] = [
+  {
+    key: "pentest",
+    categories: ["cyber"],
+    node: (
+      <ProjectResumeRow
+        title="Enterprise Network Penetration Test"
+        subtitle="Offensive Security · Active Directory"
+        meta="University of Florida · Gainesville, FL"
+        description="End-to-end penetration test of a simulated enterprise network, from reconnaissance and web application testing through Active Directory compromise and a formal findings report."
+        bulletsTitle="Key accomplishments"
+        terminal={{
+          title: "engagement-summary",
+          lines: [
+            ["recon", "service enumeration with Nmap"],
+            ["web", "app testing with Burp Suite & ffuf"],
+            ["ad enum", "BloodHound & Impacket"],
+            ["privesc", "Pass the Hash → DCSync"],
+            ["result", "Domain Administrator access"],
+            ["report", "15+ documented findings"],
+          ],
+        }}
+        bullets={[
+          "Conducted reconnaissance, service enumeration, and web application testing across a simulated enterprise network using Nmap, Burp Suite, and ffuf.",
+          "Enumerated Active Directory with BloodHound and Impacket, achieving Domain Administrator access through privilege escalation, Pass the Hash, and DCSync.",
+          "Documented more than 15 security findings with supporting evidence, risk ratings, and remediation recommendations in a formal report.",
+        ]}
+        stack={["Nmap", "Burp Suite", "ffuf", "BloodHound", "Impacket", "Active Directory", "Kali Linux"]}
+        links={[]}
+      />
+    ),
+  },
+  {
+    key: "codepath",
+    categories: ["cyber"],
+    node: (
+      <ProjectResumeRow
+        reverse
+        title="SIEM Monitoring & Incident Investigation"
+        subtitle="CodePath CYB102"
+        meta="CodePath · Cybersecurity (CYB102)"
+        description="Hands-on blue-team labs investigating simulated security incidents: SIEM analysis in Splunk, dashboard building, and network traffic analysis in Wireshark."
+        bulletsTitle="Key accomplishments"
+        terminal={{
+          title: "cyb102-labs",
+          lines: [
+            ["siem", "Splunk SPL across auth & web logs"],
+            ["dashboards", "authentication event visualizations"],
+            ["traffic", "network analysis with Wireshark"],
+            ["framework", "NIST Incident Response"],
+          ],
+        }}
+        bullets={[
+          "Investigated simulated security incidents across multiple authentication and web server log datasets using Splunk SPL within a SIEM environment.",
+          "Built Splunk dashboards to visualize authentication events and support log analysis during simulated incident investigations.",
+          "Analyzed network traffic with Wireshark as part of security investigations.",
+          "Applied the NIST Incident Response Framework to investigate, analyze, and document simulated security events.",
+        ]}
+        stack={["Splunk", "SPL", "Wireshark", "SIEM", "Log Analysis", "NIST IR"]}
+        links={[]}
+      />
+    ),
+  },
+  {
+    key: "agc",
+    categories: ["cyber", "software"],
+    node: (
+      <ProjectResumeRow
+        title="AGC ProPack"
+        subtitle="Senior Design · Secure Application Development"
+        meta="University of Florida · Spring 2026 · Team of 3"
+        description="A warehouse and shipment management web app that lets a company organize packages, track warehouse receipts, manage storage locations, and handle shipping and billing in one system."
+        image="/agc-propack.jpg"
+        imageAlt="AGC ProPack landing page"
+        contributions={[
+          "Designed database structures supporting data integrity and shipment traceability.",
+          "Implemented role-based access control and least-privilege principles in the Django application.",
+        ]}
+        bulletsTitle="Key features"
+        bullets={[
+          "Warehouse receipt and package tracking, from receiving to shipping.",
+          "Inventory and storage location management, with repacking and consolidation.",
+          "Company accounts, member management, and role-based access for users.",
+          "Billing, payment methods, and subscription management with Stripe.",
+        ]}
+        stack={["Django", "Django REST Framework", "Python", "React", "TypeScript", "Vite", "SQLite", "Stripe"]}
+        links={[{ label: "GitHub", href: "https://github.com/carlosf02/acg-propack" }]}
+      />
+    ),
+  },
+  {
+    key: "gamer",
+    categories: ["software"],
+    node: (
+      <ProjectResumeRow
+        reverse
+        title="The Gamer Journal"
+        subtitle="MEAN Stack"
+        image="/GamerTracker.jpg"
+        bullets={[
+          "Full-stack journaling platform to reflect on gameplay & support mental well-being.",
+          "Express.js + MongoDB backend with sentiment analysis & routed API calls.",
+          "JWT for secure authentication & authorization.",
+        ]}
+        stack={["MongoDB", "Express", "Angular", "Node", "JWT"]}
+        links={[{ label: "GitHub", href: "https://github.com/itsomort/gamer-tracker" }]}
+      />
+    ),
+  },
+  {
+    key: "littlec",
+    categories: ["software"],
+    node: (
+      <ProjectResumeRow
+        title="littleC"
+        subtitle="C++"
+        image="/littleC.png"
+        bullets={[
+          "C-style interpreter to evaluate tree-based memory models.",
+          "Custom lexer + recursive descent parser for tokenization, validation, and execution.",
+          "Runtime charts & automated builds/tests with Makefiles.",
+        ]}
+        stack={["C++", "Make", "Chart.js"]}
+        links={[
+          { label: "Live Demo", href: "https://www.youtube.com/watch?v=fnTGJZHinwQ&feature=youtu.be" },
+          { label: "GitHub", href: "https://github.com/OnStarPrograms/littlec" },
+        ]}
+      />
+    ),
+  },
+  {
+    key: "minesweeper",
+    categories: ["software"],
+    node: (
+      <ProjectResumeRow
+        reverse
+        title="Minesweeper Game"
+        subtitle="C++"
+        image="/Minesweeper.png"
+        bullets={[
+          "Algorithms to dynamically generate randomized grids & guarantee solvable states.",
+          "UI enabling players to flag, uncover tiles, and determine win/loss states based on logic.",
+        ]}
+        stack={["C++"]}
+        links={[]}
+      />
+    ),
+  },
+];
+
+const FILTERS: [string, Category | "all"][] = [
+  ["All", "all"],
+  ["Cybersecurity", "cyber"],
+  ["Software Development", "software"],
+];
+
+function Projects() {
+  const [filter, setFilter] = useState<Category | "all">("all");
+  const shown = PROJECTS.filter((p) => filter === "all" || p.categories.includes(filter));
+
+  return (
+    <>
+      <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
+        {FILTERS.map(([label, value]) => {
+          const count = PROJECTS.filter((p) => value === "all" || p.categories.includes(value)).length;
+          return (
+            <button
+              key={value}
+              role="tab"
+              aria-selected={filter === value}
+              onClick={() => setFilter(value)}
+              className={`rounded-full border px-4 py-2 text-sm transition ${
+                filter === value
+                  ? "border-cyan-300/50 bg-cyan-500/20 text-white"
+                  : "border-white/15 bg-white/5 text-white/70 hover:text-white"
+              }`}
+            >
+              {label} <span className="ml-1 font-mono text-xs text-white/50">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {filter === "all" && (
+        <p className="font-mono text-xs uppercase tracking-wider text-emerald-300/80 mb-6">Cybersecurity</p>
+      )}
+      {shown.map((p, i) => (
+        <div key={p.key}>
+          {filter === "all" && i > 0 && shown[i - 1].categories.includes("cyber") && !p.categories.includes("cyber") && (
+            <p className="font-mono text-xs uppercase tracking-wider text-cyan-300/80 mb-6 mt-16">
+              Software Development
+            </p>
+          )}
+          <Reveal>{p.node}</Reveal>
+        </div>
+      ))}
+    </>
+  );
+}
+
 const SECTION_IDS = NAV_ITEMS.map(([, id]) => id);
 
 /* ---------- App ---------- */
@@ -174,30 +429,30 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen text-white">
       <ScrollProgress />
-      <StarBack visible={active === "home" || active === "about" || active === "skills"} />
+      <StarBack visible={active === "home" || active === "about"} />
       <Nav active={active} />
 
       {/* HOME */}
-      <Section id="home" className="grid place-items-center text-center">
+      <Section id="home" className="min-h-screen grid place-items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-1.5 text-sm text-emerald-200 mb-8">
-            <span aria-hidden>🎓</span>
-            <span className="hidden sm:inline">UF Computer Science graduate · Cum Laude · Class of 2026</span>
-            <span className="sm:hidden">UF CS Grad · Cum Laude '26</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            Open to cybersecurity opportunities
           </span>
           <h1 className="text-5xl md:text-7xl font-bold leading-[1.05]">
             Hi, I'm <span className="text-gradient">Grecia Ocando</span>.
           </h1>
-          <p className="mt-6 font-mono text-cyan-200/80 text-sm md:text-base cursor">
-            cybersecurity · defensive security · threat detection · forensics
+          <p className="mt-6 text-lg md:text-2xl text-white/90 font-medium">
+            Computer Science Graduate
+            <span className="mx-3 text-cyan-300/60">|</span>
+            <span className="text-cyan-200">Cybersecurity &amp; Defensive Security</span>
           </p>
-          <p className="mt-6 text-white/70 text-lg max-w-2xl mx-auto">
-            Computer Science graduate specializing in cybersecurity, focused on keeping systems
-            and the people who use them safe.
+          <p className="mt-5 font-mono text-emerald-200/70 text-sm md:text-base cursor">
+            soc analysis · threat detection · incident response
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
@@ -207,7 +462,7 @@ export default function Portfolio() {
               View my work ↓
             </a>
             <a
-              href="/Grecia_Ocando_Resume.pdf"
+              href={RESUME}
               target="_blank"
               rel="noreferrer"
               className="px-5 py-3 rounded-xl bg-cyan-500/20 border border-cyan-300/40 hover:bg-cyan-500/30 transition"
@@ -231,101 +486,150 @@ export default function Portfolio() {
           <Reveal>
             <div className="space-y-5 text-lg text-white/80 leading-relaxed">
               <p>
-                I'm a <strong className="text-white">University of Florida 🐊</strong> graduate with a{" "}
-                <strong className="text-white">B.S. in Computer Science</strong> and a specialization in{" "}
-                <strong className="text-white">Cybersecurity</strong>, graduating{" "}
-                <strong className="text-white">cum laude</strong> in May 2026.
+                I graduated <strong className="text-white">cum laude</strong> from the{" "}
+                <strong className="text-white">University of Florida 🐊</strong> in May 2026 with a{" "}
+                <strong className="text-white">B.S. in Computer Science</strong>, a specialization in{" "}
+                <strong className="text-white">Cybersecurity</strong>, and a 3.5 GPA.
               </p>
               <p>
-                I'm currently working at the <strong className="text-white">Osceola Technology Library</strong>,
-                where I support technology operations, assist users, and help make emerging
-                technologies more accessible to the community.
+                I currently work as a Technology Associate at the{" "}
+                <strong className="text-white">Osceola Tech Library</strong>, where I support technology
+                operations, assist users, and help make emerging technologies more accessible to the community.
               </p>
               <p>
-                My passion lies in cybersecurity, particularly{" "}
-                <strong className="text-white">defensive security</strong>,{" "}
-                <strong className="text-white">threat detection</strong>,{" "}
-                <strong className="text-white">incident response</strong>, and{" "}
-                <strong className="text-white">digital forensics</strong>. Through academic projects and
-                hands-on labs, I've gained experience in penetration testing, network security,
-                vulnerability assessments, SIEM tools, and log analysis.
+                My focus is <strong className="text-white">defensive security</strong>: threat detection,
+                incident response, and digital forensics. Through academic projects and hands-on labs I've
+                worked on penetration testing, network security, vulnerability assessments, SIEM analysis in
+                Splunk, and log analysis.
               </p>
               <p>
-                I'm currently preparing for the <strong className="text-white">CompTIA Security+</strong>{" "}
-                certification and planning to pursue a master's degree in Cybersecurity. I'm actively
-                seeking opportunities to grow within the cybersecurity industry while continuing to expand
-                my technical skills through personal projects and continuous learning.
+                Before security, I built full-stack and systems projects in React, Django, Node, and C++, and that
+                software background shapes how I think about securing applications.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="space-y-5">
-              <div className="card p-3">
-                <motion.img
-                  src="/professional.jpg"
-                  alt="Grecia Ocando"
-                  loading="lazy"
-                  className="w-full aspect-[4/5] object-cover rounded-[1.1rem]"
-                  whileHover={{ scale: 1.015 }}
-                  transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                />
-              </div>
-
-              <dl className="card p-5 grid gap-4 text-sm">
-                {[
-                  ["Education", "B.S. Computer Science, Cybersecurity · UF, Cum Laude '26"],
-                  ["Currently", "Osceola Technology Library"],
-                  ["Next up", "CompTIA Security+ · M.S. in Cybersecurity"],
-                ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3">
-                    <dt className="font-mono text-cyan-300/80">{k}</dt>
-                    <dd className="text-white/85">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="card p-3">
+              <motion.img
+                src="/graduation.jpg"
+                alt="Grecia Ocando at her University of Florida graduation"
+                loading="lazy"
+                className="w-full aspect-[4/5] object-cover rounded-[1.1rem]"
+                whileHover={{ scale: 1.015 }}
+                transition={{ type: "spring", stiffness: 200, damping: 18 }}
+              />
             </div>
           </Reveal>
         </div>
+
+        {/* Professional goals */}
+        <Reveal>
+          <div className="card mt-12 p-6 md:p-8 grid gap-8 md:grid-cols-[1fr_1fr]">
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-wider text-emerald-300/80 mb-3">
+                Professional goals
+              </h3>
+              <p className="text-white/80 leading-relaxed">
+                I'm looking to start my career in defensive security, ideally as a{" "}
+                <strong className="text-white">SOC analyst</strong>, working on threat detection and incident
+                response. Longer term, I plan to pursue a{" "}
+                <strong className="text-white">master's degree in Cybersecurity</strong>.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-wider text-cyan-300/80 mb-3">Focus areas</h3>
+              <div className="flex flex-wrap gap-2.5">
+                {["Defensive Security", "SOC Analysis", "Threat Detection", "Incident Response", "Digital Forensics"].map(
+                  (s) => (
+                    <Pill key={s} accent>
+                      {s}
+                    </Pill>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </Section>
 
-      {/* SKILLS & TOOLS */}
-      <Section id="skills" className="pb-8">
-        <Heading index="02" label="skills" title="Skills & Tools" />
+      {/* EXPERIENCE */}
+      <Section id="experience">
+        <Heading index="02" label="experience" title="Experience" />
+        <div className="relative border-l border-white/10 ml-2 md:ml-3 space-y-8">
+          {JOBS.map((j) => (
+            <Reveal key={j.role}>
+              <div className="relative pl-8 md:pl-10">
+                <span
+                  className={`absolute -left-[7px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#0a0e12] ${
+                    j.current ? "bg-emerald-400 shadow-[0_0_12px] shadow-emerald-400/70" : "bg-cyan-400/70"
+                  }`}
+                />
+                <div className="card p-6 md:p-7">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h3 className="text-xl md:text-2xl font-semibold">{j.role}</h3>
+                    <span className="font-mono text-sm text-cyan-300/80">{j.dates}</span>
+                  </div>
+                  <p className="mt-1 text-white/60">
+                    {j.org} · {j.place}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-white/80">
+                    {j.bullets.map((b) => (
+                      <li key={b} className="flex gap-3">
+                        <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/80" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* PROJECTS */}
+      <Section id="projects">
+        <Heading index="03" label="projects" title="Projects" />
+        <Projects />
+      </Section>
+
+      {/* SKILLS */}
+      <Section id="skills">
+        <Heading index="04" label="skills" title="Technical Skills" />
         <Reveal>
           <div className="grid gap-5 md:grid-cols-2">
             <SkillGroup
               accent
-              title="Cybersecurity"
+              wide
+              title="Cybersecurity Tools"
+              items={["Splunk", "Wireshark", "Nmap", "Burp Suite", "BloodHound", "Metasploit", "Impacket", "ffuf"]}
+            />
+            <SkillGroup
+              accent
+              title="Security Concepts"
               items={[
-                "Defensive Security",
-                "Threat Detection",
-                "Incident Response",
-                "Digital Forensics",
-                "Penetration Testing",
-                "Network Security",
-                "Vulnerability Assessment",
                 "SIEM",
+                "Incident Response",
+                "Threat Detection",
+                "Vulnerability Assessment",
+                "Network Security",
                 "Log Analysis",
+                "Active Directory",
+                "Role-Based Access Control",
               ]}
             />
             <SkillGroup
-              title="Languages"
-              items={["Python", "C++", "SQL", "JavaScript / TypeScript", "HTML / CSS", "MATLAB"]}
+              title="Programming & Scripting"
+              items={["Python", "SQL", "PowerShell", "Bash", "C++", "JavaScript / TypeScript"]}
+            />
+            <SkillGroup title="Operating Systems" items={["Windows", "Kali Linux", "macOS"]} />
+            <SkillGroup
+              title="Software Development"
+              items={["React", "Django", "Node.js", "Express.js", "REST APIs", "MySQL / MariaDB", "MongoDB", "Git/GitHub", "Docker"]}
             />
             <SkillGroup
-              title="Frontend"
-              items={["React", "Next.js", "TypeScript", "Tailwind", "CSS", "Framer Motion"]}
-            />
-            <SkillGroup
-              title="Backend & Data"
-              items={["Node.js", "Express.js", "REST APIs", "Auth (JWT/OAuth)", "MariaDB", "MySQL", "MongoDB"]}
-            />
-            <SkillGroup
-              title="Dev Tools & Platforms"
-              items={["Git/GitHub", "Docker", "VS Code", "Visual Studio", "PyCharm", "IntelliJ", "SolidWorks (basic)"]}
-            />
-            <SkillGroup
+              wide
               title="Languages Spoken"
               items={["Spanish (native)", "English (fluent)", "French (intermediate)"]}
             />
@@ -333,108 +637,90 @@ export default function Portfolio() {
         </Reveal>
       </Section>
 
-      {/* COURSEWORK */}
-      <Section id="coursework" className="pt-16">
-        <Heading index="03" label="coursework" title="Coursework" />
-        <Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["Cyber-Physical System Security", true],
-              ["Operating Systems", false],
-              ["Computer Organization (CDA3101)", false],
-              ["Data Structures & Algorithms (COP3530)", false],
-              ["Information & Database Systems", false],
-              ["Programming Language Concepts", false],
-              ["Discrete Structures", false],
-              ["Software Engineering", false],
-              ["Intro to Web Dev / Front-End Projects", false],
-            ].map(([name, sec]) => (
-              <div key={name as string} className="card px-5 py-4 flex items-center gap-3">
-                <span
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${sec ? "bg-emerald-400" : "bg-cyan-400/70"}`}
-                />
-                <span className="text-white/90">{name}</span>
+      {/* EDUCATION & CERTIFICATIONS */}
+      <Section id="education">
+        <Heading index="05" label="education" title="Education & Certifications" />
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <Reveal>
+            <div className="card p-6 md:p-8 h-full">
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-200">
+                  ✓ Completed · May 2026
+                </span>
+                <span className="rounded-full border border-amber-300/40 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-200">
+                  Cum Laude
+                </span>
               </div>
-            ))}
-          </div>
-        </Reveal>
-      </Section>
+              <h3 className="text-2xl font-semibold">University of Florida</h3>
+              <p className="mt-1 text-white/80">
+                Bachelor of Science in Computer Science, Cybersecurity Specialization
+              </p>
+              <p className="mt-1 font-mono text-sm text-white/50">Gainesville, FL · GPA 3.5 / 4.0</p>
 
-      {/* PROJECTS */}
-      <Section id="projects">
-        <Heading index="04" label="projects" title="Projects" />
+              <h4 className="mt-6 mb-3 font-mono text-xs uppercase tracking-wider text-cyan-300/80">
+                Relevant coursework
+              </h4>
+              <div className="flex flex-wrap gap-2.5">
+                {["Ethical Hacking", "Enterprise Security", "Computer & Information Security", "Cyber-Physical System Security"].map(
+                  (c) => (
+                    <Pill key={c} accent>
+                      {c}
+                    </Pill>
+                  )
+                )}
+                {[
+                  "Operating Systems",
+                  "Database Systems",
+                  "Data Structures & Algorithms",
+                  "Computer Organization",
+                  "Programming Language Concepts",
+                  "Software Engineering",
+                ].map((c) => (
+                  <Pill key={c}>{c}</Pill>
+                ))}
+              </div>
+            </div>
+          </Reveal>
 
-        <Reveal>
-          <ProjectResumeRow
-            title="The Gamer Journal"
-            subtitle="MEAN Stack"
-            image="/GamerTracker.jpg"
-            bullets={[
-              "Full-stack journaling platform to reflect on gameplay & support mental well-being.",
-              "Express.js + MongoDB backend with sentiment analysis & routed API calls.",
-              "JWT for secure authentication & authorization.",
-            ]}
-            stack={["MongoDB", "Express", "Angular", "Node", "JWT"]}
-            links={[{ label: "GitHub", href: "https://github.com/itsomort/gamer-tracker" }]}
-          />
-        </Reveal>
-
-        <Reveal>
-          <ProjectResumeRow
-            reverse
-            title="littleC"
-            subtitle="C++"
-            image="/littleC.png"
-            bullets={[
-              "C-style interpreter to evaluate tree-based memory models.",
-              "Custom lexer + recursive descent parser for tokenization, validation, and execution.",
-              "Runtime charts & automated builds/tests with Makefiles.",
-            ]}
-            stack={["C++", "Make", "Chart.js"]}
-            links={[
-              { label: "Live Demo", href: "https://www.youtube.com/watch?v=fnTGJZHinwQ&feature=youtu.be" },
-              { label: "GitHub", href: "https://github.com/OnStarPrograms/littlec" },
-            ]}
-          />
-        </Reveal>
-
-        <Reveal>
-          <ProjectResumeRow
-            title="Minesweeper Game"
-            subtitle="C++"
-            image="/Minesweeper.png"
-            bullets={[
-              "Algorithms to dynamically generate randomized grids & guarantee solvable states.",
-              "UI enabling players to flag, uncover tiles, and determine win/loss states based on logic.",
-            ]}
-            stack={["C++"]}
-            links={[]}
-          />
-        </Reveal>
+          <Reveal delay={0.1}>
+            <div className="card p-6 md:p-8 h-full">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-300/80 mb-4">Certifications</h4>
+              <div className="rounded-2xl border border-dashed border-white/20 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-xl font-semibold">CompTIA Security+</h3>
+                  <span className="shrink-0 rounded-full border border-cyan-300/40 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-200">
+                    In progress
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-white/60">Currently preparing for the exam. Not yet earned.</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </Section>
 
       {/* CONTACT */}
-      <Section id="contact">
-        <Heading index="05" label="contact" title="Get in touch!" />
+      <Section id="contact" className="min-h-screen">
+        <Heading index="06" label="contact" title="Get in touch!" />
 
         <div className="grid lg:grid-cols-2 gap-8 items-start">
           <Reveal>
             <div>
               <p className="text-white/80 text-lg mb-6">
-                I'm open to cybersecurity roles and opportunities to keep learning. Want to collaborate,
-                see more of my work, or just say hi? My inbox is open.
+                I'm looking for opportunities in defensive security and SOC analysis. If you're hiring, want to
+                collaborate, or just want to say hi, my inbox is open.
               </p>
 
               <div className="flex flex-wrap gap-3">
                 <a
                   className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:bg-white/10 transition"
-                  href="mailto:gree1819@gmail.com"
+                  href={`mailto:${EMAIL}`}
                 >
                   Email
                 </a>
                 <a
                   className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:bg-white/10 transition"
-                  href="https://github.com/gocando/gocando"
+                  href={GITHUB}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -442,7 +728,7 @@ export default function Portfolio() {
                 </a>
                 <a
                   className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:bg-white/10 transition"
-                  href="https://www.linkedin.com/in/grecia-ocando-80493b362"
+                  href={LINKEDIN}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -450,7 +736,7 @@ export default function Portfolio() {
                 </a>
                 <a
                   className="rounded-xl border border-cyan-300/40 bg-cyan-500/20 px-5 py-3 hover:bg-cyan-500/30 transition"
-                  href="/Grecia_Ocando_Resume.pdf"
+                  href={RESUME}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -459,13 +745,13 @@ export default function Portfolio() {
               </div>
 
               <div className="mt-6">
-                <CopyEmailButton email="gree1819@gmail.com" />
+                <CopyEmailButton email={EMAIL} />
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <QuickMail to="gree1819@gmail.com" />
+            <QuickMail to={EMAIL} />
           </Reveal>
         </div>
 
