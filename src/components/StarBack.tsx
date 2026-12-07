@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
  * Kept deliberately subtle: few, small, dim points with a fixed on-screen size
  * (no size attenuation, so nothing near the camera balloons into a blurry blob).
  */
-function Starfield({ count = 650 }) {
+function Starfield({ count = 480 }) {
   const meshRef = useRef<THREE.Points>(null!);
 
   const positions = useMemo(() => {
@@ -59,13 +59,13 @@ function Starfield({ count = 650 }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={2}
+        size={1.8}
         sizeAttenuation={false}
         map={sprite}
         transparent
         depthWrite={false}
         color={"#bfe9f5"}
-        opacity={0.4}
+        opacity={0.3}
       />
     </points>
   );
@@ -100,12 +100,12 @@ export default function StarBack({ visible }: { visible: boolean }) {
         camera={{ position: [0, 0, 60] }}
         dpr={[1, 1.5]}
         frameloop={reduced || !visible ? "demand" : "always"}
-        onCreated={({ gl }) => gl.setClearColor("#0a0e12")}
+        onCreated={({ gl }) => gl.setClearColor("#080b0f")}
       >
         <Starfield />
       </Canvas>
       {/* soft vignette keeps the centre (where the text is) darkest */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,14,18,0.55)_0%,transparent_55%,rgba(0,0,0,0.6)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,11,15,0.6)_0%,transparent_55%,rgba(0,0,0,0.6)_100%)]" />
     </motion.div>
   );
 }
