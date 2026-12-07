@@ -34,14 +34,14 @@ const Tag: React.FC<React.PropsWithChildren> = ({ children }) => (
 
 function Terminal({ cover }: { cover: TerminalCover }) {
   return (
-    <div className="min-h-[280px] md:min-h-[360px] rounded-2xl bg-[#05080b] border border-white/5 overflow-hidden flex flex-col">
+    <div className="rounded-2xl bg-[#05080b] border border-white/5 overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-300/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
         <span className="ml-3 font-mono text-xs text-white/40">{cover.title}</span>
       </div>
-      <div className="flex-1 grid content-center gap-3 p-6 font-mono text-[13px] md:text-sm">
+      <div className="grid gap-3 px-5 py-6 md:px-6 md:py-7 font-mono text-[13px] md:text-sm">
         {cover.lines.map(([k, v]) => (
           <div key={k} className="flex gap-3">
             <span className="text-emerald-400 shrink-0">❯</span>
@@ -89,17 +89,18 @@ export default function ProjectResumeRow({
 }: ProjectResumeRowProps) {
   return (
     <article
-      className={`grid gap-8 md:grid-cols-2 items-stretch mb-10 ${
+      className={`grid gap-6 md:gap-8 md:grid-cols-2 items-start mb-10 md:mb-12 ${
         reverse ? "md:[&>*:first-child]:order-2" : ""
       }`}
     >
       {/* Media */}
-      <div className="card p-3 overflow-hidden group flex flex-col justify-center gap-3">
+      <div className="card p-3 overflow-hidden group flex flex-col gap-3">
         {image ? (
           <figure>
             <a href={image} target="_blank" rel="noreferrer" title="Open full-size screenshot">
               <img
                 src={image}
+                decoding="async"
                 alt={imageAlt ?? `${title} preview`}
                 loading="lazy"
                 className={`w-full rounded-2xl transition duration-500 ${

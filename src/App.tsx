@@ -1,10 +1,12 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import ScrollProgress from "./components/ScrollProgress";
-import { motion } from "framer-motion";
-import StarBack from "./components/StarBack";
+import { motion, MotionConfig } from "framer-motion";
 import useSectionObserver from "./useSectionObserver";
 import ProjectResumeRow from "./components/ProjectRow";
 import { Reveal } from "./utils/Reveal";
+
+// three.js is heavy: load the hero background separately so content renders first
+const StarBack = lazy(() => import("./components/StarBack"));
 
 /* ---------- Contact details ---------- */
 const EMAIL = "gree1819@gmail.com";
@@ -284,7 +286,7 @@ const PROJECTS: ProjectDef[] = [
           {
             title: "SSH Hardening",
             bullets: [
-              "Secured SSH access and reduced the attack surface of a Linux system.",
+              "Completed a hands-on lab focused on securing SSH access and reducing the attack surface of a Linux system.",
               "Reviewed secure configurations and authentication practices.",
             ],
             stack: ["Linux", "OpenSSH", "Bash"],
@@ -338,16 +340,25 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     key: "agc",
-    categories: ["software"],
+    categories: ["cyber", "software"],
     node: (
       <ProjectResumeRow
         reverse
         title="AGC ProPack"
-        subtitle="Senior Design · Full-Stack Web App"
+        subtitle="Senior Design · Secure Full-Stack Web App"
         meta="University of Florida · Spring 2026 · Team of 3"
         description="A warehouse and shipment management web app that lets a company organize packages, track warehouse receipts, manage storage locations, and handle shipping and billing in one system."
-        image="/agc-propack.jpg"
-        imageAlt="AGC ProPack landing page"
+        image="/agc-propack-dashboard.jpg"
+        imageAlt="AGC ProPack company dashboard with warehouse receipt, consolidation, and client counts, a 30-day receipts chart, and a ship-type breakdown"
+        imageCaption="Company dashboard, run locally with dummy data"
+        imageFit="contain"
+        gallery={[
+          {
+            src: "/agc-propack-clients.jpg",
+            alt: "AGC ProPack client list with search, date filters, and dummy client records",
+            caption: "Client (locker) management, with dummy data",
+          },
+        ]}
         contributions={[
           "Designed database structures supporting data integrity and shipment traceability.",
           "Implemented role-based access control and least-privilege principles in the Django application.",
@@ -480,9 +491,12 @@ export default function Portfolio() {
   const active = useSectionObserver(SECTION_IDS);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen text-white">
       <ScrollProgress />
-      <StarBack visible={active === "home" || active === "about"} />
+      <Suspense fallback={null}>
+        <StarBack visible={active === "home"} />
+      </Suspense>
       <Nav active={active} />
 
       {/* HOME */}
@@ -502,7 +516,7 @@ export default function Portfolio() {
           <p className="mt-6 text-lg md:text-2xl text-white/90 font-medium">
             Computer Science Graduate
             <span className="mx-3 text-cyan-300/60">|</span>
-            <span className="text-cyan-200">Cybersecurity &amp; Defensive Security</span>
+            <span className="text-cyan-200">Defensive Cybersecurity</span>
           </p>
           <p className="mt-5 font-mono text-emerald-200/70 text-sm md:text-base cursor">
             soc analysis · threat detection · incident response
@@ -556,8 +570,10 @@ export default function Portfolio() {
                 Splunk, and log analysis.
               </p>
               <p>
-                Before security, I built full-stack and systems projects in React, Django, Node, and C++, and that
-                software background shapes how I think about securing applications.
+                My software development background complements my security work. Having built full-stack and
+                systems projects in React, Django, Node, and C++, including role-based access control for my senior
+                design project, I understand how applications are put together, which helps me see where they can
+                break and how to defend them.
               </p>
             </div>
           </Reveal>
@@ -656,7 +672,22 @@ export default function Portfolio() {
               accent
               wide
               title="Cybersecurity Tools"
-              items={["Splunk", "Wireshark", "Nmap", "Burp Suite", "BloodHound", "Metasploit", "Impacket", "ffuf"]}
+              items={[
+                "Splunk / SPL",
+                "Wireshark",
+                "Nessus",
+                "Nmap",
+                "Burp Suite",
+                "ffuf",
+                "BloodHound",
+                "Impacket",
+                "NetExec",
+                "Evil-WinRM",
+                "Kerbrute",
+                "Metasploit",
+                "Syslog / rsyslog",
+                "OpenSSH",
+              ]}
             />
             <SkillGroup
               accent
@@ -665,9 +696,11 @@ export default function Portfolio() {
                 "SIEM",
                 "Incident Response",
                 "Threat Detection",
+                "Log Management (CIS Control 8)",
                 "Vulnerability Assessment",
                 "Network Security",
                 "Log Analysis",
+                "System Hardening",
                 "Active Directory",
                 "Role-Based Access Control",
               ]}
@@ -693,9 +726,9 @@ export default function Portfolio() {
       {/* EDUCATION & CERTIFICATIONS */}
       <Section id="education">
         <Heading index="05" label="education" title="Education & Certifications" />
-        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] items-start">
           <Reveal>
-            <div className="card p-6 md:p-8 h-full">
+            <div className="card p-6 md:p-8">
               <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-200">
                   ✓ Completed · May 2026
@@ -736,16 +769,16 @@ export default function Portfolio() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="card p-6 md:p-8 h-full">
+            <div className="card p-6 md:p-7">
               <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-300/80 mb-4">Certifications</h4>
-              <div className="rounded-2xl border border-dashed border-white/20 p-5">
+              <div className="rounded-2xl border border-dashed border-white/20 p-4 md:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-xl font-semibold">CompTIA Security+</h3>
                   <span className="shrink-0 rounded-full border border-cyan-300/40 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-200">
                     In progress
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-white/60">Currently preparing for the exam. Not yet earned.</p>
+                <p className="mt-2 text-sm text-white/60">Currently preparing for the CompTIA Security+ certification exam.</p>
               </div>
             </div>
           </Reveal>
@@ -813,5 +846,6 @@ export default function Portfolio() {
         </footer>
       </Section>
     </div>
+    </MotionConfig>
   );
 }
