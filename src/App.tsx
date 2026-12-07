@@ -610,18 +610,15 @@ export default function Portfolio() {
           </Section>
 
           {/* CONTACT */}
-          <section id="contact" className="scroll-mt-16 pt-12 md:pt-16 pb-16 md:pb-20">
+          <Section id="contact" className="!pb-16 md:!pb-20">
+            <Heading index="06" label="contact" title="Let's connect." />
             <Reveal>
-              <div className="mx-auto max-w-2xl px-5 sm:px-6 text-center">
-                <p className="font-mono text-xs text-cyan-300/70">
-                  <span className="text-white/30">06 /</span> contact
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1 text-[12px] text-emerald-200/90">
+              <div className="max-w-2xl -mt-4 md:-mt-6">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1 text-[12px] text-emerald-200/90">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Open to opportunities
                 </span>
-                <h2 className="mt-5 text-4xl md:text-5xl font-semibold">Let's connect.</h2>
-                <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-white/60">
+                <p className="mt-5 text-[17px] leading-relaxed text-white/60">
                   I'm looking for opportunities in defensive cybersecurity and SOC analysis, and I'm always happy to
                   meet people in the field. Whether it's a role, a collaboration, or just a hello, I'd love to hear
                   from you.
@@ -631,7 +628,7 @@ export default function Portfolio() {
                   <CopyEmail email={EMAIL} />
                 </div>
 
-                <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+                <div className="mt-6 flex flex-wrap gap-2.5">
                   {[
                     ["Email", `mailto:${EMAIL}`, Icon.mail, false],
                     ["LinkedIn", LINKEDIN, Icon.linkedin, true],
@@ -650,13 +647,13 @@ export default function Portfolio() {
                   ))}
                 </div>
 
-                <p className="mt-8 inline-flex items-center gap-1.5 text-sm text-white/45">
+                <p className="mt-7 inline-flex items-center gap-1.5 text-sm text-white/45">
                   {Icon.pin}
                   Orlando, Florida
                 </p>
               </div>
             </Reveal>
-          </section>
+          </Section>
         </main>
 
         <footer className="border-t border-white/[0.06]">
