@@ -77,7 +77,7 @@ export default function BootSequence() {
   // the pre-rendered HTML shows a static first frame until this takes over.
   useLayoutEffect(() => {
     // plays on a first visit to the profile page; deep links to other files open directly
-    const home = location.pathname === "/" || location.pathname === "/index.html";
+    const home = !!import.meta.env.VITE_MEMORY_ROUTER || location.pathname === "/" || location.pathname === "/index.html";
     const play = !prefersReducedMotion() && (new URLSearchParams(location.search).has("boot") || (home && !seen()));
     if (play) {
       setBootFlag(true);
