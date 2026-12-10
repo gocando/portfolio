@@ -29,7 +29,7 @@ function useGlobe() {
 
 const DATA: [string, React.ReactNode][] = [
   ["Base", "Orlando, FL"],
-  ["Assignment", "Technology Associate · Osceola Tech Library"],
+  ["Assignment", "Technology Associate · Osceola County Tech Library"],
   ["Education", "B.S. Computer Science · University of Florida · Cum Laude ’26"],
   ["Specialty", "Defensive Cybersecurity · SOC analysis · Threat detection · Incident response"],
   ["Certification", "CompTIA Security+ (in progress)"],

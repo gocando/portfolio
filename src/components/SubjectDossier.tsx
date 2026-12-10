@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 const FIELDS: [string, React.ReactNode][] = [
   ["Alias", "gocando"],
   ["Base", "Orlando, FL"],
-  ["Assignment", "Technology Associate · Osceola Tech Library"],
+  ["Assignment", "Technology Associate · Osceola County Tech Library"],
   ["Education", "B.S. Computer Science, Cybersecurity Specialization · University of Florida · Cum Laude, May 2026"],
   ["Field work", "Penetration testing · Network security · Vulnerability assessments · SIEM analysis (Splunk) · Log analysis"],
   ["Also builds", "Full-stack web apps and systems software (React, Django, Node, C++)"],

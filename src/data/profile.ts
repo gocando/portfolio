@@ -12,7 +12,7 @@ export const COORDS = "28.5384° N · 81.3789° W";
 export const JOBS: Job[] = [
   {
     role: "Technology Associate",
-    org: "Osceola Tech Library",
+    org: "Osceola County Tech Library",
     place: "Kissimmee, FL",
     dates: "September 2026 – Present",
     current: true,
