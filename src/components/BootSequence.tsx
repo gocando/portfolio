@@ -5,11 +5,10 @@ import { COORDS } from "../data/profile";
 /**
  * Opening story, typed character by character (~9–10s): a terminal connects,
  * says hello, traces the network, and identifies the subject; the photo goes
- * from a blurred signal to a locked target. First visit to the home page only, skippable
+ * from a blurred signal to a locked target. Plays on every page load, skippable
  * (button / any key / click), never shown under reduced motion.
- * Replay: window.dispatchEvent(new Event("replay-boot")) or ?boot in the URL.
+ * Replay: window.dispatchEvent(new Event("replay-boot")). Skip entirely: ?noboot in the URL.
  */
-const SEEN_KEY = "go:boot-seen-v2";
 const CHAR_MS = 13;
 const EXIT_MS = 650;
 
@@ -54,20 +53,6 @@ const tone: Record<Tone, string> = {
   green: "text-emerald-300",
 };
 
-function seen() {
-  try {
-    return localStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function markSeen() {
-  try {
-    localStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    /* private mode: it just plays again next time */
-  }
-}
 const setBootFlag = (v: boolean) => ((window as Window & { __bootActive?: boolean }).__bootActive = v);
 
 export default function BootSequence() {
@@ -76,9 +61,8 @@ export default function BootSequence() {
   // Decide before the first paint (layout effect) so the page never flashes;
   // the pre-rendered HTML shows a static first frame until this takes over.
   useLayoutEffect(() => {
-    // plays on a first visit to the profile page; deep links to other files open directly
-    const home = !!import.meta.env.VITE_MEMORY_ROUTER || location.pathname === "/" || location.pathname === "/index.html";
-    const play = !prefersReducedMotion() && (new URLSearchParams(location.search).has("boot") || (home && !seen()));
+    // plays on every page load / refresh (skippable); ?noboot opens the page directly
+    const play = !prefersReducedMotion() && !new URLSearchParams(location.search).has("noboot");
     if (play) {
       setBootFlag(true);
       setRun(1);
@@ -94,7 +78,6 @@ export default function BootSequence() {
   const finish = useCallback(() => {
     cancelAnimationFrame(raf.current);
     window.clearTimeout(exitTimer.current);
-    markSeen();
     setExiting(true);
     exitTimer.current = window.setTimeout(() => {
       setRun(0);

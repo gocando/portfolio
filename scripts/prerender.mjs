@@ -31,7 +31,7 @@ const pages = [
   { path: "log", title: "Field Log · Experience", desc: "Experience of Grecia Ocando: Technology Associate at Osceola Tech Library, Database Systems Teaching Assistant at UF." },
   { path: "cases", title: "Case Files · Projects", desc: "Cybersecurity and software projects by Grecia Ocando: penetration testing, hardening labs, SIEM investigations and full-stack builds." },
   { path: "inventory", title: "Inventory · Skills", desc: "Skills and tools: Splunk, Wireshark, Nessus, Nmap, Burp Suite, Active Directory, Python, SQL, React, Django and more." },
-  { path: "credentials", title: "Credentials · Education", desc: "B.S. in Computer Science (Cybersecurity specialization), University of Florida, Cum Laude, 2026. CompTIA Security+ in progress." },
+  { path: "credentials", title: "Credentials · Education", desc: "B.S. in Computer Science (Cybersecurity specialization), University of Florida, Cum Laude, 2026. CompTIA Security+ in progress; master's in Cybersecurity application submitted." },
   { path: "contact", title: "Secure Channel · Contact", desc: "Contact Grecia Ocando, based in Orlando, Florida, open to SOC analyst and defensive cybersecurity roles." },
   ...cases.map((c) => ({ path: `cases/${c.key}`, title: `${c.title} · Case Files`, desc: c.summary, image: c.image })),
 ];

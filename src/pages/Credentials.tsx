@@ -13,7 +13,7 @@ export default function Credentials() {
           ["DEGREE", "B.S. COMPUTER SCIENCE"],
           ["HONORS", "CUM LAUDE"],
           ["GPA", "3.5 / 4.0"],
-          ["CERTS", "1 IN PROGRESS"],
+          ["IN PROGRESS", "SECURITY+ · M.S. APP"],
         ]}
       />
       <div className="mx-auto grid max-w-6xl items-start gap-5 px-5 sm:px-8 lg:grid-cols-[1.6fr_1fr]">
@@ -50,6 +50,7 @@ export default function Credentials() {
         </Reveal>
 
         <Reveal delay={0.08}>
+          <div className="grid gap-5">
           <article className="card p-6 md:p-7">
             <div className="mb-4 font-mono text-[10.5px] tracking-[0.2em] text-white/55">
               RECORD · <span className="text-cyan-300/90">CERT-01</span>
@@ -60,6 +61,24 @@ export default function Credentials() {
             </div>
             <p className="mt-2 text-sm text-white/60">Currently preparing for the CompTIA Security+ certification exam.</p>
           </article>
+
+          <article className="card p-6 md:p-7">
+            <div className="mb-4 flex items-center justify-between gap-3 font-mono text-[10.5px] tracking-[0.2em]">
+              <span className="text-white/55">
+                RECORD · <span className="text-cyan-300/90">EDU-02</span>
+              </span>
+              <span className="flex items-center gap-2 text-amber-300/90">
+                <span aria-hidden className="hud-blink h-1.5 w-1.5 rounded-full bg-amber-300" />
+                PENDING
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="font-display text-3xl font-semibold uppercase text-white">Master's in Cybersecurity</h2>
+              <span className="tag tag-accent shrink-0">In progress</span>
+            </div>
+            <p className="mt-2 text-sm text-white/60">Application submitted.</p>
+          </article>
+          </div>
         </Reveal>
       </div>
       <FileNav path="/credentials" />

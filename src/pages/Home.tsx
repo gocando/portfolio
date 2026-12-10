@@ -64,7 +64,7 @@ export default function Home() {
     <>
       {/* ================= PROFILE OF INTEREST ================= */}
       <section className="relative overflow-hidden" aria-label="Profile of interest">
-        <div className="relative mx-auto grid min-h-[calc(100svh-3rem)] max-w-[1400px] items-center gap-10 px-5 sm:px-8 py-12 lg:grid-cols-12 lg:gap-6 lg:py-10">
+        <div className="relative mx-auto grid min-h-[calc(100svh-3rem)] max-w-[1400px] items-center gap-8 px-5 sm:px-8 py-10 md:grid-cols-12 md:gap-6 lg:py-10">
           {/* crosshair lines through the target (desktop) */}
           <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
             <div className="xline-h absolute inset-x-0 top-[41%]" />
@@ -74,7 +74,7 @@ export default function Home() {
           </div>
 
           {/* ---- identity ---- */}
-          <div className="fade-up relative z-10 lg:col-span-7">
+          <div className="fade-up relative z-10 md:col-span-7">
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tracking-[0.22em]">
               <span className="flex items-center gap-2 text-rose-400">
                 <span aria-hidden className="hud-blink h-1.5 w-1.5 rounded-full bg-rose-500" />
@@ -89,17 +89,12 @@ export default function Home() {
               <span className="name-outline block text-[clamp(72px,13vw,188px)]">Ocando</span>
             </h1>
 
-            <p className="mt-6 text-lg md:text-[22px] text-white/85">
-              <span className="block sm:inline">Computer Science Graduate</span>
-              <span aria-hidden className="hidden sm:inline mx-3 text-cyan-300/40">|</span>
-              <span className="block sm:inline text-cyan-200">Defensive Cybersecurity</span>
-            </p>
 
-            <dl className="mt-8 grid max-w-2xl gap-x-8 border-t border-cyan-300/[0.12] pt-5 font-mono text-[12px] sm:grid-cols-2">
+            <dl className="mt-8 grid max-w-2xl gap-x-8 border-t border-cyan-300/[0.12] pt-5 font-mono text-[12px] lg:grid-cols-2">
               {DATA.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-white/[0.05] py-2 sm:block sm:border-0 sm:py-1.5">
+                <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-white/[0.05] py-2 lg:block lg:border-0 lg:py-1.5">
                   <dt className="uppercase tracking-[0.16em] text-white/55">{k}</dt>
-                  <dd className="text-white/85 sm:mt-0.5">{v}</dd>
+                  <dd className="text-white/85 lg:mt-0.5">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -118,7 +113,7 @@ export default function Home() {
           </div>
 
           {/* ---- target ---- */}
-          <div className="fade-in relative z-10 mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-[430px] lg:justify-self-end">
+          <div className="fade-in relative z-10 order-first mx-auto w-full max-w-[280px] md:order-none md:col-span-5 md:max-w-[340px] md:justify-self-end lg:max-w-[430px]">
             {/* network globe behind the subject (desktop only) */}
             {globe && (
               <div aria-hidden className="pointer-events-none absolute -inset-[38%] opacity-60">
@@ -135,7 +130,7 @@ export default function Home() {
                 </span>
                 <span>{COORDS}</span>
               </div>
-              <div className="duotone reveal relative aspect-[4/5] overflow-hidden">
+              <div className="duotone duotone-hover relative aspect-[4/5] overflow-hidden">
                 <img
                   src="/graduation.jpg"
                   alt="Grecia Ocando at her University of Florida graduation"

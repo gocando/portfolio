@@ -42,10 +42,8 @@
       (function () {
         try {
           var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var seen = localStorage.getItem("go:boot-seen-v2") === "1";
-          var force = /[?&]boot(=|&|$)/.test(location.search);
-          var home = location.pathname === "/" || location.pathname === "/index.html";
-          if (!reduce && (force || (home && !seen))) document.documentElement.classList.add("boot-pending");
+          var skip = /[?&]noboot(=|&|$)/.test(location.search);
+          if (!reduce && !skip) document.documentElement.classList.add("boot-pending");
         } catch (e) {}
       })();
     </script>
