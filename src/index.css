@@ -224,12 +224,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 /* ---------- Incident log ---------- */
-.log-entry .log-dot { transition: border-color .4s ease, box-shadow .4s ease; }
-.log-entry .log-dot > span { transition: background-color .4s ease; }
-.log-entry.lit .log-dot { border-color: rgba(34, 211, 238, 0.55); }
-.log-entry.lit .log-dot > span { background: #22d3ee; }
-.log-entry.lit.is-current .log-dot { border-color: rgba(52, 211, 153, 0.6); box-shadow: 0 0 12px 2px rgba(52, 211, 153, 0.45); }
-.log-entry.lit.is-current .log-dot > span { background: #34d399; }
 
 /* ---------- Boot sequence ---------- */
 .boot-grid {
@@ -426,24 +420,6 @@ html.lenis, html.lenis body { height: auto; }
   opacity: .35;
 }
 
-/* ---------- Field log: playhead + parsing sweep ---------- */
-.log-head {
-  width: 11px; height: 11px; border-radius: 9999px;
-  background: #67e8f9;
-  box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.15), 0 0 16px 3px rgba(34, 211, 238, 0.6);
-}
-.log-head::after {
-  content: ""; position: absolute; inset: -6px; border-radius: 9999px;
-  border: 1px solid rgba(103, 232, 249, 0.6);
-  animation: hv-pulse 1.8s ease-out infinite;
-}
-.log-card::after {
-  content: ""; position: absolute; left: 0; right: 0; top: -30%; height: 30%;
-  background: linear-gradient(180deg, transparent, rgba(103, 232, 249, 0.12), transparent);
-  opacity: 0; pointer-events: none;
-}
-.log-entry.parsing .log-card::after { animation: log-parse .85s ease-out; }
-@keyframes log-parse { 0% { top: -30%; opacity: 1; } 100% { top: 110%; opacity: 1; } }
 
 /* ---------- Secure channel console ---------- */
 @keyframes channel-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }

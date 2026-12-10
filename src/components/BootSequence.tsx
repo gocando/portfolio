@@ -217,7 +217,7 @@ export default function BootSequence() {
             {/* target box closes in on match */}
             <span
               className="absolute border border-cyan-300/90 transition-all duration-500"
-              style={matched ? { left: "26%", top: "10%", width: "48%", height: "40%" } : { left: "4%", top: "4%", width: "92%", height: "92%", opacity: 0.4 }}
+              style={matched ? { left: "50%", top: "14%", width: "31%", height: "34%" } : { left: "4%", top: "4%", width: "92%", height: "92%", opacity: 0.4 }}
             />
             {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "left-0 bottom-0 border-l-2 border-b-2", "right-0 bottom-0 border-r-2 border-b-2"].map((c) => (
               <span key={c} className={`absolute h-5 w-5 border-cyan-300 ${c}`} />

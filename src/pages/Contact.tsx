@@ -4,7 +4,7 @@ import { Icon } from "../components/icons";
 import { COORDS, EMAIL, GITHUB, LINKEDIN, RESUME } from "../data/profile";
 
 const UPLINKS: { code: string; label: string; handle: string; href: string; icon: React.ReactNode; external: boolean }[] = [
-  { code: "01", label: "Email", handle: EMAIL, href: `mailto:${EMAIL}`, icon: Icon.mail, external: false },
+  { code: "01", label: "Email", handle: "Compose a message", href: `mailto:${EMAIL}`, icon: Icon.mail, external: false },
   { code: "02", label: "LinkedIn", handle: "linkedin.com/in/greciaocando", href: LINKEDIN, icon: Icon.linkedin, external: true },
   { code: "03", label: "GitHub", handle: "github.com/gocando", href: GITHUB, icon: Icon.github, external: true },
   { code: "04", label: "Resume", handle: "Grecia_Ocando_Resume.pdf", href: RESUME, icon: Icon.file, external: true },
@@ -25,10 +25,9 @@ export default function Contact() {
         name="Secure Channel"
         plain="Contact"
         meta={[
-          ["CHANNEL", "OPEN"],
           ["LANGUAGES", "EN · ES · FR"],
-          ["BASE", "ORLANDO, FL"],
-          ["STATUS", "OPEN TO SOC ROLES"],
+          ["UPLINKS", "04"],
+          ["ENCRYPTION", "HTTPS"],
         ]}
       />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -60,19 +59,11 @@ export default function Contact() {
                 </p>
               </div>
 
-              <h2 className="mt-8 font-display text-[clamp(56px,9vw,112px)] font-bold uppercase leading-[0.85] text-white">
-                Let's <span className="name-outline">connect.</span>
-              </h2>
-
-              <div className="mt-8">
+              <div className="mt-10">
                 <p className="mb-2 font-mono text-[11px] tracking-[0.22em] text-white/55">TRANSMIT TO</p>
                 <CopyEmail email={EMAIL} />
               </div>
 
-              <p className="mt-8 inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.14em] text-white/60">
-                {Icon.pin}
-                ORLANDO, FLORIDA
-              </p>
             </div>
 
             {/* uplinks */}

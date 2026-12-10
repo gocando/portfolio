@@ -31,15 +31,16 @@ export default function EvidenceViewer({
   const drag = useRef<{ x: number; a: number } | null>(null);
   const [front, setFront] = useState(0);
   const [list, setList] = useState(false);
-  const [dims, setDims] = useState({ w: 190, r: 320 });
+  const [dims, setDims] = useState({ w: 240, r: 420 });
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // ring radius from card width and count (cards don't overlap)
   useEffect(() => {
     const calc = () => {
-      const w = window.innerWidth < 640 ? 128 : 190;
-      const r = Math.max(w * 0.95, (w / 2 + 14) / Math.tan(Math.PI / Math.max(n, 3)));
-      setDims({ w, r: Math.min(r, window.innerWidth < 640 ? 260 : 520) });
+      const small = window.innerWidth < 640;
+      const w = Math.round(Math.min(small ? 140 : 240, window.innerHeight * (small ? 0.22 : 0.25)));
+      const r = Math.max(w * 1.5, (w / 2 + 24) / Math.tan(Math.PI / Math.max(n, 3)));
+      setDims({ w, r: Math.min(r, small ? 280 : Math.max(440, window.innerWidth * 0.52)) });
     };
     calc();
     window.addEventListener("resize", calc);
@@ -124,7 +125,7 @@ export default function EvidenceViewer({
   const code = `NODE-${String(index + 1).padStart(2, "0")}`;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={`Evidence viewer: ${node.title}`} className="fixed inset-0 z-[100] flex flex-col bg-[#02060b]/97 backdrop-blur-md" data-lenis-prevent>
+    <div role="dialog" aria-modal="true" aria-label={`Evidence viewer: ${node.title}`} className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-[#02060b]/97 backdrop-blur-md" data-lenis-prevent>
       <div aria-hidden className="boot-grid absolute inset-0" />
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[70vh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(14,116,144,0.22),transparent_65%)]" />
 
@@ -134,29 +135,11 @@ export default function EvidenceViewer({
           EVIDENCE VIEWER · <span className="text-cyan-300/90">{code}</span>
           <span className="hidden sm:inline"> · {node.items.length} ITEMS</span>
         </span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setList((l) => !l)}
-            aria-pressed={list}
-            className="rounded border border-white/15 px-2.5 py-1 text-white/75 hover:border-cyan-300/50 hover:text-white"
-          >
-            {list ? "RING VIEW" : "LIST VIEW"}
-          </button>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close evidence viewer"
-            className="rounded border border-white/15 px-2.5 py-1 text-white/75 hover:border-cyan-300/50 hover:text-white"
-          >
-            CLOSE ✕
-          </button>
-        </div>
+        <span className="hidden text-white/55 sm:inline">ESC TO CLOSE</span>
       </div>
 
       {/* title */}
-      <div className="relative px-4 pt-6 text-center sm:pt-8">
+      <div className="relative px-4 pt-5 text-center sm:pt-6">
         <p className="font-mono text-[11px] tracking-[0.22em] text-cyan-300/80">{code} · LOCKER OPEN</p>
         <h2 className="mt-2 font-display text-4xl font-semibold uppercase leading-none text-white sm:text-6xl">{node.title}</h2>
       </div>
@@ -174,8 +157,8 @@ export default function EvidenceViewer({
           </ul>
         ) : (
           <div
-            className="relative h-[300px] w-full touch-pan-y select-none sm:h-[360px]"
-            style={{ perspective: "1100px", cursor: drag.current ? "grabbing" : "grab" }}
+            className="relative w-full touch-pan-y select-none"
+            style={{ height: dims.w * 1.25 + 70, perspective: "1500px", cursor: drag.current ? "grabbing" : "grab" }}
             onPointerEnter={() => (paused.current = true)}
             onPointerLeave={() => {
               paused.current = false;
@@ -219,7 +202,7 @@ export default function EvidenceViewer({
                     </span>
                   </div>
                   <div className="flex flex-1 items-center">
-                    <span className="font-display text-[22px] font-semibold uppercase leading-[0.95] text-white sm:text-[30px]">{s}</span>
+                    <span className="font-display text-[22px] font-semibold uppercase leading-[0.95] text-white sm:text-[34px]">{s}</span>
                   </div>
                   <div aria-hidden className="evidence-barcode h-5" />
                   <p className="mt-1.5 font-mono text-[9px] tracking-[0.18em] text-cyan-300/80 sm:text-[10px]">EVIDENCE · LOGGED</p>
@@ -231,7 +214,7 @@ export default function EvidenceViewer({
       </div>
 
       {/* controls */}
-      <div className="relative flex flex-col items-center gap-4 px-4 pb-6 sm:pb-8">
+      <div className="relative flex flex-col items-center gap-4 px-4 pb-4">
         {!list && (
           <>
             <p aria-live="polite" className="font-mono text-[12px] tracking-[0.16em] text-white/70">
@@ -265,6 +248,43 @@ export default function EvidenceViewer({
           ))}
         </div>
       </div>
+
+      {/* bottom nav, same pattern as the file pages */}
+      <nav aria-label="Viewer controls" className="relative mx-auto w-full max-w-6xl px-4 pb-5 sm:px-8 sm:pb-7">
+        <div aria-hidden className="ops-rule mb-4" />
+        <div className="grid grid-cols-2 gap-2 font-mono text-[11px] tracking-[0.14em] sm:grid-cols-3 sm:gap-3">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            className="group rounded border border-white/[0.1] px-4 py-3 text-left hover:border-cyan-300/40"
+          >
+            <span className="text-white/55">← BACK TO</span>
+            <span className="mt-1 block font-display text-lg uppercase tracking-normal text-white group-hover:text-cyan-200 sm:text-xl">All lockers</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setList((l) => !l)}
+            aria-pressed={list}
+            className="group rounded border border-white/[0.1] px-4 py-3 text-right hover:border-cyan-300/40 sm:text-center"
+          >
+            <span className="text-white/55">SWITCH VIEW</span>
+            <span className="mt-1 block font-display text-lg uppercase tracking-normal text-white group-hover:text-cyan-200 sm:text-xl">
+              {list ? "Ring view" : "List view"}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onIndex((index + 1) % nodes.length)}
+            className="group col-span-2 rounded border border-white/[0.1] px-4 py-3 text-right hover:border-cyan-300/40 sm:col-span-1"
+          >
+            <span className="text-white/55">NEXT LOCKER →</span>
+            <span className="mt-1 block truncate font-display text-lg uppercase tracking-normal text-white group-hover:text-cyan-200 sm:text-xl">
+              {nodes[(index + 1) % nodes.length].title}
+            </span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }

@@ -9,10 +9,9 @@ const FIELDS: [string, React.ReactNode][] = [
   ["Alias", "gocando"],
   ["Base", "Orlando, FL"],
   ["Assignment", "Technology Associate · Osceola Tech Library"],
-  ["Education", "B.S. Computer Science, Cybersecurity Specialization · University of Florida · Cum Laude · GPA 3.5 · May 2026"],
-  ["Specialty", "Defensive security · Threat detection · Incident response · Digital forensics"],
+  ["Education", "B.S. Computer Science, Cybersecurity Specialization · University of Florida · Cum Laude, May 2026"],
   ["Field work", "Penetration testing · Network security · Vulnerability assessments · SIEM analysis (Splunk) · Log analysis"],
-  ["Background", "Full-stack & systems development: React, Django, Node, C++ · role-based access control"],
+  ["Also builds", "Full-stack web apps and systems software (React, Django, Node, C++)"],
   ["Certs", "CompTIA Security+ (in progress)"],
   ["Languages", "English · Spanish · French"],
   ["Status", <span className="text-emerald-300">● Open to SOC roles</span>],
@@ -112,9 +111,8 @@ export default function SubjectDossier() {
           <section className="border-l-2 border-cyan-300/50 pl-4">
             <h3 className="font-mono text-[11px] tracking-[0.2em] text-cyan-300/90">NOTE 01 · PROFESSIONAL GOALS</h3>
             <p className="mt-2 text-[16px] leading-relaxed text-white/80">
-              Looking to start a career in defensive security, ideally as a{" "}
-              <strong className="font-medium text-white">SOC analyst</strong>, working on threat detection and incident
-              response, while pursuing a{" "}
+              Seeking a first role as a{" "}
+              <strong className="font-medium text-white">SOC analyst</strong> while pursuing a{" "}
               <strong className="font-medium text-white">master's degree in Cybersecurity</strong> (application submitted).
             </p>
           </section>

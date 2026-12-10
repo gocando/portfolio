@@ -29,8 +29,8 @@ export default function Cases() {
         plain="Projects"
         meta={[
           ["CASES", String(PROJECTS.length)],
-          ["SECURITY", String(PROJECTS.filter((p) => p.categories.includes("cyber")).length)],
-          ["SOFTWARE", String(PROJECTS.filter((p) => p.categories.includes("software")).length)],
+          ["SECTORS", "SECURITY · SOFTWARE"],
+          ["EVIDENCE", "ON FILE"],
           ["STATUS", "ALL CLOSED"],
         ]}
       />

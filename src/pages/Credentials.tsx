@@ -10,10 +10,9 @@ export default function Credentials() {
         name="Credentials"
         plain="Education"
         meta={[
-          ["DEGREE", "B.S. COMPUTER SCIENCE"],
-          ["HONORS", "CUM LAUDE"],
-          ["GPA", "3.5 / 4.0"],
-          ["IN PROGRESS", "SECURITY+ · M.S. APP"],
+          ["RECORDS", "03"],
+          ["COMPLETED", "01"],
+          ["IN PROGRESS", "02"],
         ]}
       />
       <div className="mx-auto grid max-w-6xl items-start gap-5 px-5 sm:px-8 lg:grid-cols-[1.6fr_1fr]">

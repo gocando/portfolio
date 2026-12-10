@@ -30,7 +30,7 @@ export default function Inventory() {
             <span className="text-cyan-300/80">$</span> homelab --inventory --lockers
           </span>
           <span className="text-white/55">
-            {SKILLS.length} lockers · <span className="text-emerald-300/90">select one to open evidence</span>
+            <span className="text-emerald-300/90">select a locker to open its evidence</span>
           </span>
         </div>
 

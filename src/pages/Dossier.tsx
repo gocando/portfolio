@@ -9,10 +9,10 @@ export default function Dossier() {
         name="Dossier"
         plain="About"
         meta={[
-          ["SUBJECT", "OCANDO, GRECIA"],
-          ["BASE", "ORLANDO, FL"],
-          ["CLASS", "DEFENSIVE"],
-          ["STATUS", "ACTIVE"],
+          ["RECORD", "SUBJECT PROFILE"],
+          ["FIELDS", "10"],
+          ["NOTES", "02"],
+          ["CLEARANCE", "PUBLIC"],
         ]}
       />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

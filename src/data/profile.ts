@@ -29,7 +29,7 @@ export const JOBS: Job[] = [
     dates: "May 2025 – December 2025",
     bullets: [
       "Supported students in a 200+ student database systems course by troubleshooting SQL queries and database design during weekly office hours.",
-      "Guided students through SQL query and schema issues while collaborating with faculty and teaching assistants to support course operations.",
+      "Collaborated with faculty and fellow teaching assistants to support course operations.",
     ],
   },
   {
@@ -117,7 +117,7 @@ export type FileEntry = {
 };
 
 export const FILES: FileEntry[] = [
-  { code: "01", path: "/dossier", name: "Dossier", plain: "About", blurb: "Subject profile, background and goals.", meta: "1 subject" },
+  { code: "01", path: "/dossier", name: "Dossier", plain: "About", blurb: "Subject profile, goals and focus areas.", meta: "1 subject" },
   { code: "02", path: "/log", name: "Field Log", plain: "Experience", blurb: "Timestamped record of assignments.", meta: `${JOBS.length} entries` },
   { code: "03", path: "/cases", name: "Case Files", plain: "Projects", blurb: "Security operations and software builds.", meta: `${PROJECTS.length} cases` },
   { code: "04", path: "/inventory", name: "Inventory", plain: "Skills", blurb: "Homelab tools, concepts and languages.", meta: `${SKILLS.length} nodes` },

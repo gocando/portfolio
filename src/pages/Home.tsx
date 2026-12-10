@@ -38,13 +38,12 @@ const DATA: [string, React.ReactNode][] = [
 
 const TICKER = [
   "INTEL FEED",
-  "SUBJECT ACTIVE IN ORLANDO, FL",
   "TOOLS: SPLUNK · WIRESHARK · NMAP · BURP SUITE · NESSUS",
   "PLATFORMS: LINUX · WINDOWS · ACTIVE DIRECTORY",
-  "LANGUAGES: PYTHON · SQL · BASH · POWERSHELL · C++",
+  "CODE: PYTHON · SQL · BASH · POWERSHELL · C++",
   "BUILDS: REACT · DJANGO · NODE",
-  "CERT IN PROGRESS: COMPTIA SECURITY+",
-  "STATUS: OPEN TO SOC ROLES",
+  "SPEAKS: SPANISH · ENGLISH · FRENCH",
+  "CASES ON FILE: 07 · ALL CLOSED",
 ];
 
 function PhaseLabel({ phase }: { phase: ReturnType<typeof useLockOn> }) {
@@ -146,7 +145,7 @@ export default function Home() {
                   className="absolute z-[2] border transition-all duration-700 ease-out"
                   style={
                     locked
-                      ? { left: "33%", top: "12%", width: "36%", height: "30%", borderColor: "rgba(251,113,133,0.9)" }
+                      ? { left: "51%", top: "16%", width: "29%", height: "34%", borderColor: "rgba(251,113,133,0.9)" }
                       : { left: "6%", top: "5%", width: "88%", height: "88%", borderColor: "rgba(103,232,249,0.45)" }
                   }
                 >

@@ -11,9 +11,9 @@ export default function FieldLog() {
         plain="Experience"
         meta={[
           ["SOURCE", "CAREER.LOG"],
-          ["EVENTS", String(JOBS.length)],
-          ["ACTIVE", String(JOBS.filter((j) => j.current).length)],
-          ["FEED", "LIVE"],
+          ["ENTRIES", String(JOBS.length).padStart(2, "0")],
+          ["ACTIVE", String(JOBS.filter((j) => j.current).length).padStart(2, "0")],
+          ["SPAN", "2022 → NOW"],
         ]}
       />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -22,7 +22,6 @@ export default function FieldLog() {
             <span className="text-cyan-300/80">$</span> tail -f career.log
           </span>
           <span className="flex items-center gap-4 text-white/50">
-            <span>{JOBS.length} events</span>
             <span className="text-emerald-300/90">
               <span aria-hidden className="hud-blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 align-middle" />
               LIVE
