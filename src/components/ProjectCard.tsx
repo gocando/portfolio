@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Project } from "../data/projects";
+import { lockScroll, unlockScroll } from "../lib/motion";
 
 const Tag: React.FC<React.PropsWithChildren> = ({ children }) => <span className="tag">{children}</span>;
 
@@ -29,7 +30,7 @@ function TerminalCover({ t, large = false }: { t: NonNullable<Project["terminal"
         <span className="h-2 w-2 rounded-full bg-white/15" />
         <span className="h-2 w-2 rounded-full bg-white/15" />
         <span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="ml-2 font-mono text-[11px] text-white/35">{t.title}</span>
+        <span className="ml-2 font-mono text-[11px] text-white/55">{t.title}</span>
       </div>
       <div
         className={`flex-1 grid content-center gap-1.5 px-4 font-mono leading-snug ${
@@ -59,6 +60,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
     const prevFocus = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lockScroll();
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -84,7 +86,8 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
-      prevFocus?.focus();
+      unlockScroll();
+      prevFocus?.focus({ preventScroll: true });
     };
   }, [onClose]);
 
@@ -102,6 +105,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
         ref={panelRef}
         role="dialog"
         aria-modal="true"
+        data-lenis-prevent
         aria-labelledby={titleId}
         initial={{ opacity: 0, y: 24, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}

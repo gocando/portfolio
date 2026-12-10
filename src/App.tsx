@@ -1,11 +1,18 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import ScrollProgress from "./components/ScrollProgress";
 import useSectionObserver from "./useSectionObserver";
 import ProjectCard from "./components/ProjectCard";
 import { PROJECTS, type Category } from "./data/projects";
 import { Reveal } from "./utils/Reveal";
-import HeroVisual from "./components/HeroVisual";
+import HeroArt from "./components/HeroArt";
+import HudBar from "./components/HudBar";
+import CursorTrail from "./components/CursorTrail";
+import SectionTransition from "./components/SectionTransition";
+import ToolMarquee from "./components/ToolMarquee";
+import DecryptText from "./components/DecryptText";
+import IncidentLog, { type Job } from "./components/IncidentLog";
+import { canUseRichEffects, startSmoothScroll, stopSmoothScroll } from "./lib/motion";
 
 /* ---------- Contact details ---------- */
 const EMAIL = "gree1819@gmail.com";
@@ -16,7 +23,7 @@ const RESUME = "/Grecia_Ocando_Resume.pdf";
 /* ---------- Layout ---------- */
 type SectionProps = { id: string; className?: string; children: React.ReactNode };
 const Section: React.FC<SectionProps> = ({ id, className = "", children }) => (
-  <section id={id} className={`py-20 md:py-28 scroll-mt-16 ${className}`}>
+  <section id={id} className={`py-20 md:py-28 scroll-mt-24 ${className}`}>
     <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6">{children}</div>
   </section>
 );
@@ -28,7 +35,9 @@ function Heading({ index, label, title, intro }: { index: string; label: string;
         <p className="font-mono text-xs text-cyan-300/70 mb-3">
           <span className="text-white/30">{index} /</span> {label}
         </p>
-        <h2 className="text-3xl md:text-[42px] font-semibold leading-tight">{title}</h2>
+        <h2 className="text-3xl md:text-[42px] font-semibold leading-tight">
+          <DecryptText text={title} />
+        </h2>
         {intro && <p className="mt-3 text-white/55">{intro}</p>}
       </header>
     </Reveal>
@@ -48,7 +57,7 @@ const NAV_ITEMS = [
 
 function Nav({ active }: { active: string }) {
   return (
-    <div className="fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
+    <div className="fixed top-10 md:top-11 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
       <nav
         aria-label="Sections"
         className="flex gap-0.5 overflow-x-auto text-[13px] rounded-full bg-[#0b0f14]/80 backdrop-blur-md px-1.5 py-1.5 border border-white/[0.08]"
@@ -76,16 +85,6 @@ const Tag: React.FC<React.PropsWithChildren<{ accent?: boolean }>> = ({ children
 );
 
 /* ---------- Experience ---------- */
-type Job = {
-  role: string;
-  org: string;
-  place: string;
-  dates: string;
-  current?: boolean;
-  compact?: boolean;
-  bullets: string[];
-};
-
 const JOBS: Job[] = [
   {
     role: "Technology Associate",
@@ -325,16 +324,25 @@ const SECTION_IDS = NAV_ITEMS.map(([, id]) => id);
 /* ---------- App ---------- */
 export default function Portfolio() {
   const active = useSectionObserver(SECTION_IDS);
+  const [rich] = useState(canUseRichEffects); // desktop + motion allowed
+
+  useEffect(() => {
+    startSmoothScroll();
+    return stopSmoothScroll;
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen">
+        <HudBar />
         <ScrollProgress />
         <Nav active={active} />
+        <SectionTransition />
+        {rich && <CursorTrail />}
 
         <main>
           {/* HOME */}
-          <section id="home" className="relative overflow-hidden pt-28 md:pt-32 pb-14 md:pb-20 lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center">
+          <section id="home" className="relative overflow-hidden pt-32 md:pt-36 pb-14 md:pb-16 lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center">
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
               <div className="grid items-center gap-10 lg:gap-4 lg:grid-cols-[1.3fr_1fr]">
                 <motion.div
@@ -378,7 +386,7 @@ export default function Portfolio() {
                   transition={{ duration: 0.9, ease: "easeOut", delay: 0.15 }}
                   className="mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[500px]"
                 >
-                  <HeroVisual className="w-full h-auto" />
+                  <HeroArt />
                 </motion.div>
               </div>
 
@@ -397,12 +405,14 @@ export default function Portfolio() {
                   <div key={k} className="px-5 py-4 md:px-6 md:py-5 text-left">
                     <dt className="label text-[11px]">{k}</dt>
                     <dd className="mt-1.5 text-[15px] text-white/90 leading-snug">{v}</dd>
-                    <dd className="mt-0.5 text-[13px] text-white/45">{sub}</dd>
+                    <dd className="mt-0.5 text-[13px] text-white/55">{sub}</dd>
                   </div>
                 ))}
               </motion.dl>
             </div>
           </section>
+
+          <ToolMarquee />
 
           {/* ABOUT */}
           <Section id="about">
@@ -481,48 +491,7 @@ export default function Portfolio() {
           {/* EXPERIENCE */}
           <Section id="experience">
             <Heading index="02" label="experience" title="Experience" />
-            <ol className="relative border-l border-white/[0.08] ml-1.5 space-y-6">
-              {JOBS.map((j) => (
-                <li key={j.role} className="relative pl-7 md:pl-9">
-                  <span
-                    aria-hidden
-                    className={`absolute -left-[5px] top-7 h-2.5 w-2.5 rounded-full ring-4 ring-[#080b0f] ${
-                      j.current ? "bg-emerald-400 shadow-[0_0_12px_2px] shadow-emerald-400/60" : "bg-white/25"
-                    }`}
-                  />
-                  <Reveal>
-                    <div
-                      className={`card card-hover ${j.compact ? "p-5" : "p-6 md:p-7"} ${
-                        j.current ? "border-emerald-400/25" : ""
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <h3 className={`${j.compact ? "text-lg" : "text-xl"} font-semibold flex items-center gap-2.5`}>
-                          {j.role}
-                          {j.current && (
-                            <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 font-sans text-[11px] font-medium text-emerald-300">
-                              Current
-                            </span>
-                          )}
-                        </h3>
-                        <span className={`font-mono text-xs ${j.current ? "text-emerald-300/80" : "text-white/45"}`}>{j.dates}</span>
-                      </div>
-                      <p className="mt-1 text-sm text-white/50">
-                        {j.org} · {j.place}
-                      </p>
-                      <ul className={`${j.compact ? "mt-3 text-sm text-white/60" : "mt-4 text-[15px] text-white/70"} space-y-2 leading-relaxed`}>
-                        {j.bullets.map((b) => (
-                          <li key={b} className="flex gap-3">
-                            <span aria-hidden className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-cyan-400/80" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+            <IncidentLog jobs={JOBS} />
           </Section>
 
           {/* PROJECTS */}
@@ -657,7 +626,7 @@ export default function Portfolio() {
         </main>
 
         <footer className="border-t border-white/[0.06]">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 sm:px-6 py-6 text-[13px] text-white/40 sm:flex-row">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 sm:px-6 py-6 text-[13px] text-white/55 sm:flex-row">
             <p>© {new Date().getFullYear()} Grecia Ocando</p>
             <p>Designed &amp; developed by me.</p>
           </div>
