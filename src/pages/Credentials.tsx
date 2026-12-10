@@ -13,6 +13,7 @@ export default function Credentials() {
           ["RECORDS", "03"],
           ["COMPLETED", "01"],
           ["IN PROGRESS", "02"],
+          ["ISSUERS", "UF · COMPTIA"],
         ]}
       />
       <div className="mx-auto grid max-w-6xl items-start gap-5 px-5 sm:px-8 lg:grid-cols-[1.6fr_1fr]">

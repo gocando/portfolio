@@ -29,7 +29,7 @@ export const JOBS: Job[] = [
     dates: "May 2025 – December 2025",
     bullets: [
       "Supported students in a 200+ student database systems course by troubleshooting SQL queries and database design during weekly office hours.",
-      "Collaborated with faculty and fellow teaching assistants to support course operations.",
+      "Guided students through SQL query and schema issues while collaborating with faculty and teaching assistants to support course operations.",
     ],
   },
   {
@@ -37,9 +37,10 @@ export const JOBS: Job[] = [
     org: "Ocando & Tiniacos Insurance",
     place: "Orlando, FL",
     dates: "May 2022 – Present",
-    compact: true,
     bullets: [
-      "Managed 30+ client accounts, maintaining confidential records and regulatory compliance, and explained coverage options in English and Spanish.",
+      "Managed a portfolio of more than 30 clients by evaluating risk and recommending appropriate insurance coverage.",
+      "Maintained confidential client records while ensuring accurate documentation and regulatory compliance.",
+      "Explained policy options in English and Spanish to help clients make informed coverage decisions.",
     ],
   },
 ];

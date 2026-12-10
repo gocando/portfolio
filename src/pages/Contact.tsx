@@ -28,6 +28,7 @@ export default function Contact() {
           ["LANGUAGES", "EN · ES · FR"],
           ["UPLINKS", "04"],
           ["ENCRYPTION", "HTTPS"],
+          ["TIMEZONE", "ET · ORLANDO"],
         ]}
       />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
