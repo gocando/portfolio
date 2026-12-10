@@ -6,6 +6,8 @@ import ProjectCard from "./components/ProjectCard";
 import { PROJECTS, type Category } from "./data/projects";
 import { Reveal } from "./utils/Reveal";
 import HeroArt from "./components/HeroArt";
+import BootSequence from "./components/BootSequence";
+import SubjectDossier from "./components/SubjectDossier";
 import HudBar from "./components/HudBar";
 import CursorTrail from "./components/CursorTrail";
 import SectionTransition from "./components/SectionTransition";
@@ -32,8 +34,8 @@ function Heading({ index, label, title, intro }: { index: string; label: string;
   return (
     <Reveal>
       <header className="mb-10 md:mb-12 max-w-2xl">
-        <p className="font-mono text-xs text-cyan-300/70 mb-3">
-          <span className="text-white/30">{index} /</span> {label}
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-cyan-300/75 mb-3">
+          <span className="text-white/55">Module {index} ·</span> {label}
         </p>
         <h2 className="text-3xl md:text-[42px] font-semibold leading-tight">
           <DecryptText text={title} />
@@ -309,7 +311,7 @@ function Projects() {
             )}
             <div className="grid gap-5 md:grid-cols-2 items-start">
               {list.map((p) => (
-                <ProjectCard key={p.key} p={p} />
+                <ProjectCard key={p.key} p={p} caseNo={PROJECTS.indexOf(p) + 1} />
               ))}
             </div>
           </div>
@@ -334,6 +336,7 @@ export default function Portfolio() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen">
+        <BootSequence />
         <HudBar />
         <ScrollProgress />
         <Nav active={active} />
@@ -355,6 +358,9 @@ export default function Portfolio() {
                     <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Open to cybersecurity opportunities
                   </span>
+                  <p className="mb-3 font-mono text-[11px] tracking-[0.2em] text-cyan-300/70">
+                    PROFILE OF INTEREST <span className="text-white/30">//</span> GO-2026
+                  </p>
                   <p className="text-lg md:text-xl text-white/60">Hello, I'm</p>
                   <h1 className="mt-1 text-[46px] leading-[1.02] sm:text-6xl md:text-[76px] font-bold text-cyan-300 tracking-tight">
                     Grecia Ocando
@@ -416,7 +422,7 @@ export default function Portfolio() {
 
           {/* ABOUT */}
           <Section id="about">
-            <Heading index="01" label="about" title="About me" />
+            <Heading index="01" label="Subject profile" title="About me" />
             <div className="grid md:grid-cols-[1.35fr_1fr] gap-10 md:gap-14 items-start">
               <Reveal>
                 <div className="space-y-5 text-[17px] text-white/70 leading-relaxed">
@@ -448,15 +454,7 @@ export default function Portfolio() {
               </Reveal>
 
               <Reveal delay={0.08}>
-                <img
-                  src="/graduation.jpg"
-                  alt="Grecia Ocando at her University of Florida graduation"
-                  loading="lazy"
-                  decoding="async"
-                  width={960}
-                  height={1200}
-                  className="w-full aspect-[4/5] object-cover rounded-2xl border border-white/[0.08]"
-                />
+                <SubjectDossier />
               </Reveal>
             </div>
 
@@ -490,7 +488,19 @@ export default function Portfolio() {
 
           {/* EXPERIENCE */}
           <Section id="experience">
-            <Heading index="02" label="experience" title="Experience" />
+            <Heading index="02" label="Log analysis" title="Experience" />
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#0b0f14] px-4 py-3 font-mono text-[12px]">
+              <span className="text-white/60">
+                <span className="text-cyan-300/80">$</span> tail -f career.log
+              </span>
+              <span className="flex items-center gap-4 text-white/45">
+                <span>{JOBS.length} events</span>
+                <span className="text-emerald-300/90">
+                  <span aria-hidden className="hud-blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 align-middle" />
+                  LIVE
+                </span>
+              </span>
+            </div>
             <IncidentLog jobs={JOBS} />
           </Section>
 
@@ -498,7 +508,7 @@ export default function Portfolio() {
           <Section id="projects">
             <Heading
               index="03"
-              label="projects"
+              label="Case files"
               title="Projects"
               intro="Security labs and engagements first, followed by software I've built. Open any card for the full details."
             />
@@ -507,12 +517,27 @@ export default function Portfolio() {
 
           {/* SKILLS */}
           <Section id="skills">
-            <Heading index="04" label="skills" title="Technical Skills" />
+            <Heading index="04" label="Homelab inventory" title="Technical Skills" />
             <Reveal>
-              <dl className="card divide-y divide-white/[0.06]">
-                {SKILLS.map((g) => (
+              <div className="card overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] bg-[#0b0f14] px-5 py-3 font-mono text-[12px]">
+                <span className="text-white/60">
+                  <span className="text-cyan-300/80">$</span> homelab --inventory
+                </span>
+                <span className="text-white/45">
+                  {SKILLS.length} nodes · <span className="text-emerald-300/90">all online</span>
+                </span>
+              </div>
+              <dl className="divide-y divide-white/[0.06]">
+                {SKILLS.map((g, i) => (
                   <div key={g.title} className="grid gap-3 p-5 md:p-6 md:grid-cols-[13rem_1fr] md:gap-6">
-                    <dt className="text-sm font-medium text-white/85 md:pt-1">{g.title}</dt>
+                    <dt className="md:pt-0.5">
+                      <span className="flex items-center gap-2 font-mono text-[10.5px] tracking-widest text-white/45">
+                        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px] shadow-emerald-400/60" />
+                        NODE-{String(i + 1).padStart(2, "0")} · {g.items.length} ITEMS
+                      </span>
+                      <span className="mt-1 block text-sm font-medium text-white/85">{g.title}</span>
+                    </dt>
                     <dd className="flex flex-wrap gap-1.5">
                       {g.items.map((s) => (
                         <Tag key={s} accent={g.accent}>
@@ -523,12 +548,13 @@ export default function Portfolio() {
                   </div>
                 ))}
               </dl>
+              </div>
             </Reveal>
           </Section>
 
           {/* EDUCATION & CERTIFICATIONS */}
           <Section id="education">
-            <Heading index="05" label="education" title="Education & Certifications" />
+            <Heading index="05" label="Credentials" title="Education & Certifications" />
             <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr] items-start">
               <Reveal>
                 <div className="card p-6 md:p-8">
@@ -580,7 +606,7 @@ export default function Portfolio() {
 
           {/* CONTACT */}
           <Section id="contact" className="!pb-16 md:!pb-20">
-            <Heading index="06" label="contact" title="Let's connect." />
+            <Heading index="06" label="Secure channel" title="Let's connect." />
             <Reveal>
               <div className="max-w-2xl -mt-4 md:-mt-6">
                 <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1 text-[12px] text-emerald-200/90">
@@ -628,7 +654,16 @@ export default function Portfolio() {
         <footer className="border-t border-white/[0.06]">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 sm:px-6 py-6 text-[13px] text-white/55 sm:flex-row">
             <p>© {new Date().getFullYear()} Grecia Ocando</p>
-            <p>Designed &amp; developed by me.</p>
+            <p className="flex items-center gap-4">
+              <span>Designed &amp; developed by me.</span>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("replay-boot"))}
+                className="font-mono text-[12px] text-cyan-300/70 transition-colors hover:text-cyan-200"
+              >
+                ↻ replay intro
+              </button>
+            </p>
           </div>
         </footer>
       </div>

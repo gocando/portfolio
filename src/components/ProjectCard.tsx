@@ -50,7 +50,7 @@ function TerminalCover({ t, large = false }: { t: NonNullable<Project["terminal"
 }
 
 /* ---------- Details pop-up ---------- */
-function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
+function ProjectModal({ p, caseId, onClose }: { p: Project; caseId: string; onClose: () => void }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -126,6 +126,13 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
+        </div>
+
+        <div className="flex items-center gap-4 border-b border-white/[0.06] px-5 py-3 pr-16 font-mono text-[10.5px] tracking-widest">
+          <span className="text-white/55">
+            CASE FILE · <span className="text-cyan-300/85">{caseId}</span>
+          </span>
+          <span className="text-emerald-300/85">STATUS: CLOSED</span>
         </div>
 
         {/* Cover */}
@@ -230,7 +237,8 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
 }
 
 /* ---------- Card ---------- */
-export default function ProjectCard({ p }: { p: Project }) {
+export default function ProjectCard({ p, caseNo }: { p: Project; caseNo: number }) {
+  const caseId = `CASE-${String(caseNo).padStart(2, "0")}`;
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const cover = p.shots?.[0];
@@ -262,7 +270,9 @@ export default function ProjectCard({ p }: { p: Project }) {
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5 md:p-6">
-        <p className="font-mono text-xs text-cyan-300/80">{p.subtitle}</p>
+        <p className="font-mono text-xs text-cyan-300/80">
+          <span className="text-white/55">{caseId} ·</span> {p.subtitle}
+        </p>
         <h3 className="mt-1.5 text-xl md:text-[22px] font-semibold leading-snug">{p.title}</h3>
         {p.meta && <p className="mt-1 text-sm text-white/45">{p.meta}</p>}
         <p className="mt-3 text-[15px] text-white/70 leading-relaxed">{p.summary}</p>
@@ -281,7 +291,7 @@ export default function ProjectCard({ p }: { p: Project }) {
             aria-haspopup="dialog"
             className="btn btn-ghost text-sm"
           >
-            View details
+            Open case file
             <span aria-hidden>→</span>
           </button>
           {p.links.map((l) => (
@@ -292,7 +302,7 @@ export default function ProjectCard({ p }: { p: Project }) {
         </div>
       </div>
 
-      <AnimatePresence>{open && <ProjectModal p={p} onClose={close} />}</AnimatePresence>
+      <AnimatePresence>{open && <ProjectModal p={p} caseId={caseId} onClose={close} />}</AnimatePresence>
     </article>
   );
 }

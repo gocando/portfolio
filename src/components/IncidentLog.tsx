@@ -98,7 +98,7 @@ export default function IncidentLog({ jobs }: { jobs: Job[] }) {
             <div className={`card card-hover ${j.compact ? "p-5" : "p-6 md:p-7"} ${j.current ? "border-emerald-400/25" : ""}`}>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-wide">
                 <time className={j.current ? "text-emerald-300/90" : "text-cyan-300/70"}>[{stamp(j.dates)}]</time>
-                <span className="text-white/25">entry {String(jobs.length - i).padStart(2, "0")}</span>
+                <span className="text-white/50">entry {String(jobs.length - i).padStart(2, "0")}</span>
                 {j.current && <span className="text-emerald-300/90">● ACTIVE</span>}
               </p>
 

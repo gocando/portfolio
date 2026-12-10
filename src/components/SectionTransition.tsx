@@ -38,7 +38,7 @@ export default function SectionTransition() {
 
       busy.current = true;
       clear();
-      const text = `> loading ${id}...`;
+      const text = `> decrypting ${id}...`;
       setFading(false);
       setLine("");
       const step = TYPE_MS / text.length;
