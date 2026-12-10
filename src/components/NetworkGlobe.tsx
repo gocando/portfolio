@@ -7,7 +7,7 @@ import * as THREE from "three";
  * eased (lerped) motion. Every few seconds one node pulses red ("threat
  * detected"), then green ("contained"), then returns to normal.
  *
- * Loaded lazily and only on desktop with motion allowed (see HeroArt).
+ * Loaded lazily and only on desktop with motion allowed (see Home).
  */
 const NODE_COUNT = 80;
 const RADIUS = 1.6;

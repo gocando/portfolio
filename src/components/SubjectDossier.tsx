@@ -81,7 +81,7 @@ export default function SubjectDossier() {
       <dl className="divide-y divide-white/[0.05] border-t border-white/[0.06] font-mono text-[12px]">
         {FIELDS.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 px-4 py-2">
-            <dt className="uppercase tracking-wider text-white/45">{k}</dt>
+            <dt className="uppercase tracking-wider text-white/55">{k}</dt>
             <dd className="text-white/85">{v}</dd>
           </div>
         ))}

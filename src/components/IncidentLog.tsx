@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { gsap, prefersReducedMotion } from "../lib/motion";
+import { loadMotion, prefersReducedMotion } from "../lib/motion";
 
 export type Job = {
   role: string;
@@ -36,45 +36,63 @@ export default function IncidentLog({ jobs }: { jobs: Job[] }) {
   const fill = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!wrap.current || !fill.current) return;
+    const root = wrap.current;
+    const line = fill.current;
+    if (!root || !line) return;
+    const entries = Array.from(root.querySelectorAll<HTMLElement>(".log-entry"));
+
     if (prefersReducedMotion()) {
-      gsap.set(fill.current, { scaleY: 1 });
-      wrap.current.querySelectorAll(".log-entry").forEach((el) => el.classList.add("lit"));
+      line.style.transform = "scaleY(1)";
+      entries.forEach((el) => el.classList.add("lit"));
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        fill.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: { trigger: wrap.current, start: "top 70%", end: "bottom 65%", scrub: 0.6 },
-        }
-      );
+    // entries already on screen when the page opens stay visible (no flash, fast first paint)
+    const below = entries.filter((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+        el.classList.add("lit");
+        return false;
+      }
+      el.style.visibility = "hidden";
+      return true;
+    });
 
-      gsap.utils.toArray<HTMLElement>(".log-entry").forEach((el) => {
+    let dead = false;
+    let revert = () => {};
+    loadMotion().then(({ gsap }) => {
+      if (dead) return;
+      const ctx = gsap.context(() => {
         gsap.fromTo(
-          el,
-          { autoAlpha: 0, x: -18 },
+          line,
+          { scaleY: 0 },
           {
-            autoAlpha: 1,
-            x: 0,
-            duration: 0.6,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 80%",
-              once: true,
-              onEnter: () => el.classList.add("lit"),
-            },
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { trigger: root, start: "top 70%", end: "bottom 65%", scrub: 0.6 },
           }
         );
-      });
-    }, wrap);
+        below.forEach((el) => {
+          gsap.fromTo(
+            el,
+            { autoAlpha: 0, x: -18 },
+            {
+              autoAlpha: 1,
+              x: 0,
+              duration: 0.6,
+              ease: "power2.out",
+              scrollTrigger: { trigger: el, start: "top 80%", once: true, onEnter: () => el.classList.add("lit") },
+            }
+          );
+        });
+      }, root);
+      revert = () => ctx.revert();
+    });
 
-    return () => ctx.revert();
+    return () => {
+      dead = true;
+      revert();
+      below.forEach((el) => (el.style.visibility = ""));
+    };
   }, []);
 
   return (
@@ -102,14 +120,14 @@ export default function IncidentLog({ jobs }: { jobs: Job[] }) {
                 {j.current && <span className="text-emerald-300/90">● ACTIVE</span>}
               </p>
 
-              <h3 className={`mt-2 ${j.compact ? "text-lg" : "text-xl"} font-semibold flex flex-wrap items-center gap-2.5`}>
+              <h2 className={`mt-2 ${j.compact ? "text-lg" : "text-xl"} font-semibold flex flex-wrap items-center gap-2.5`}>
                 {j.role}
                 {j.current && (
                   <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 font-sans text-[11px] font-medium text-emerald-300">
                     Current
                   </span>
                 )}
-              </h3>
+              </h2>
               <p className="mt-1 text-sm text-white/50">
                 {j.org} · {j.place}
               </p>

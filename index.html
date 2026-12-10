@@ -23,12 +23,36 @@
     <meta name="twitter:title" content="Grecia Ocando | Computer Science Graduate, Defensive Cybersecurity" />
     <meta name="twitter:description" content="UF Computer Science graduate (Cum Laude) focused on defensive cybersecurity: SOC analysis, threat detection, and incident response." />
     <meta name="twitter:image" content="https://greciaocando.com/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <title>Grecia Ocando | Computer Science Graduate, Defensive Cybersecurity</title>
+    <style>
+      #boot-shell { display: none; }
+      .boot-pending body { overflow: hidden; }
+      .boot-pending #boot-shell {
+        display: block; position: fixed; inset: 0; z-index: 130; background: #02050a;
+        font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2em; color: rgba(255,255,255,.4);
+        animation: boot-shell-failsafe 0s 14s forwards; /* never block the page if scripts fail */
+      }
+      #boot-shell .t { position: absolute; left: 20px; top: 16px; }
+      #boot-shell .s { position: absolute; right: 20px; bottom: 16px; }
+      #boot-shell .c { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(42rem, 88vw);
+        font-size: 15px; letter-spacing: 0; color: rgba(255,255,255,.45); }
+      #boot-shell .c::after { content: ""; display: inline-block; width: .55em; height: 1.05em; vertical-align: -.15em; background: rgba(103,232,249,.85); }
+      @keyframes boot-shell-failsafe { to { visibility: hidden; } }
+    </style>
+    <script>
+      (function () {
+        try {
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var seen = localStorage.getItem("go:boot-seen-v2") === "1";
+          var force = /[?&]boot(=|&|$)/.test(location.search);
+          var home = location.pathname === "/" || location.pathname === "/index.html";
+          if (!reduce && (force || (home && !seen))) document.documentElement.classList.add("boot-pending");
+        } catch (e) {}
+      })();
+    </script>
+    <title>Grecia Ocando | Profile of Interest</title>
   </head>
   <body>
+    <div id="boot-shell" aria-hidden="true"><span class="t">OPS-CENTER · TRACE 0001</span><span class="c"></span><span class="s">LOADING</span></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

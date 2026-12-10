@@ -1,3 +1,5 @@
+export const caseId = (n: number) => `CASE-${String(n).padStart(2, "0")}`;
+
 export type Category = "cyber" | "software";
 
 export type Shot = { src: string; alt: string; caption: string };

@@ -1,11 +1,10 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
-import Lenis from "lenis";
+/**
+ * Motion helpers. GSAP, ScrollTrigger, ScrambleText and Lenis are loaded
+ * on demand (after first paint), so they never delay the page appearing.
+ */
+import type Lenis from "lenis";
 
-gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
-
-/* ---------- Device / preference checks ---------- */
+/* ---------- Device / preference checks (sync, no libraries) ---------- */
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -16,43 +15,70 @@ export const isTouchDevice = () =>
 /** Heavy effects (WebGL globe, cursor trail) only run on desktop with motion allowed. */
 export const canUseRichEffects = () => !prefersReducedMotion() && !isTouchDevice();
 
+/* ---------- Lazy animation libraries ---------- */
+type MotionLib = {
+  gsap: typeof import("gsap").default;
+  ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger;
+};
+let libPromise: Promise<MotionLib> | null = null;
+
+export function loadMotion(): Promise<MotionLib> {
+  if (!libPromise) {
+    libPromise = Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("gsap/ScrambleTextPlugin")]).then(
+      ([g, st, sc]) => {
+        g.default.registerPlugin(st.ScrollTrigger, sc.ScrambleTextPlugin);
+        return { gsap: g.default, ScrollTrigger: st.ScrollTrigger };
+      }
+    );
+  }
+  return libPromise;
+}
+
+/** Recalculate scroll-driven animations (e.g. after a page change). No-op until loaded. */
+export function refreshScrollTriggers() {
+  libPromise?.then(({ ScrollTrigger }) => ScrollTrigger.refresh());
+}
+
 /* ---------- Smooth scroll (Lenis) synced to GSAP ScrollTrigger ---------- */
 let lenis: Lenis | null = null;
 let tick: ((time: number) => void) | null = null;
+let stopped = false;
+let cancelled = false;
 
 export function startSmoothScroll() {
   if (lenis || prefersReducedMotion()) return;
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-  lenis.on("scroll", ScrollTrigger.update);
-  tick = (time: number) => lenis?.raf(time * 1000);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
+  cancelled = false;
+  Promise.all([import("lenis"), loadMotion()]).then(([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
+    if (lenis || cancelled) return;
+    lenis = new LenisCtor({ duration: 1.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    tick = (time: number) => lenis?.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    if (stopped) lenis.stop();
+  });
 }
 
 export function stopSmoothScroll() {
-  if (tick) gsap.ticker.remove(tick);
+  cancelled = true;
+  const t = tick;
+  if (t) libPromise?.then(({ gsap }) => gsap.ticker.remove(t));
   lenis?.destroy();
   lenis = null;
   tick = null;
 }
 
-/** Pause / resume page scrolling (used while the project pop-up is open). */
-export const lockScroll = () => lenis?.stop();
-export const unlockScroll = () => lenis?.start();
+/** Pause / resume page scrolling (intro, menus). */
+export const lockScroll = () => {
+  stopped = true;
+  lenis?.stop();
+};
+export const unlockScroll = () => {
+  stopped = false;
+  lenis?.start();
+};
 
-/** Sections carry scroll-margin-top (scroll-mt-24 = 96px) for the fixed HUD + nav. */
-const SCROLL_MARGIN = 96;
-
-export function scrollToId(id: string, immediate = false) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (lenis) {
-    // Lenis already honours the element's scroll-margin-top
-    lenis.scrollTo(id === "home" ? 0 : el, { immediate });
-  } else {
-    const y = id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY - SCROLL_MARGIN;
-    window.scrollTo({ top: y, behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
-  }
+export function scrollToTop() {
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+  else window.scrollTo(0, 0);
 }
-
-export { gsap, ScrollTrigger };
