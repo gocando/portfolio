@@ -1,23 +1,40 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-export function Reveal({
-  children,
-  delay = 0,
-  y = 18,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  y?: number;
-}) {
+/**
+ * Fades content up when it scrolls into view. Tiny IntersectionObserver +
+ * CSS (no animation library). Shown immediately under reduced motion.
+ */
+export function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number; y?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"static" | "hidden" | "in">("static");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // already visible when the page opens: leave it alone (fast, no flash)
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    setState("hidden");
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setState("in");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, ease: "easeOut", delay }}
+    <div
+      ref={ref}
+      className={state === "static" ? undefined : `reveal ${state === "in" ? "is-in" : ""}`}
+      style={state !== "static" && delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
