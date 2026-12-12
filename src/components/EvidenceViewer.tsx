@@ -21,10 +21,10 @@ export default function EvidenceViewer({
 }) {
   const node = nodes[index];
   const n = node.items.length;
-  // Small sets (≤ 6) sit side by side on a shallow arc so every item is visible at once
-  // (a flat grid on narrow screens); larger sets use the full rotating ring.
-  const arc = n <= 6;
-  const step = arc ? (n <= 4 ? 24 : 11) : 360 / n;
+  // Small sets (≤ 4) sit side by side on a shallow arc so every item is visible at once;
+  // larger sets use the rotating ring, sized so cards sit close together.
+  const arc = n <= 4;
+  const step = arc ? 22 : 360 / n;
   const minA = -(n - 1) * step; // arc mode: angle range [minA, 0]
   const clampA = useCallback((a: number) => (arc ? Math.min(0, Math.max(minA, a)) : a), [arc, minA]);
   const startA = arc ? -Math.floor((n - 1) / 2) * step : 0;
@@ -49,10 +49,10 @@ export default function EvidenceViewer({
       if (arc) {
         w = Math.round(Math.min(w, (window.innerWidth - 48) / (n + 0.4)));
         if (w < 95) w = Math.round(Math.min(150, (window.innerWidth - 56) / 3)); // flat grid, 3 per row
-        setDims({ w, r: (w / 2 + (small ? 8 : 18)) / Math.sin(((step / 2) * Math.PI) / 180) });
+        setDims({ w, r: (w / 2 + (small ? 5 : 8)) / Math.sin(((step / 2) * Math.PI) / 180) });
         return;
       }
-      const r = Math.max(w * 1.5, (w / 2 + 24) / Math.tan(Math.PI / Math.max(n, 3)));
+      const r = Math.max(w * 1.3, (w / 2 + (small ? 6 : 12)) / Math.tan(Math.PI / Math.max(n, 3)));
       setDims({ w, r: Math.min(r, small ? 280 : Math.max(440, window.innerWidth * 0.52)) });
     };
     calc();
@@ -239,7 +239,7 @@ export default function EvidenceViewer({
                     <span className="font-display text-[22px] font-semibold uppercase leading-[0.95] text-white sm:text-[34px]">{s}</span>
                   </div>
                   <div aria-hidden className="evidence-barcode h-5" />
-                  {dims.w >= 130 && <p className="mt-1.5 font-mono text-[9px] tracking-[0.18em] text-cyan-300/80 sm:text-[10px]">EVIDENCE · LOGGED</p>}
+                  {dims.w >= 150 && <p className="mt-1.5 font-mono text-[9px] tracking-[0.18em] text-cyan-300/80 sm:text-[10px]">EVIDENCE · LOGGED</p>}
                 </div>
               ))}
             </div>

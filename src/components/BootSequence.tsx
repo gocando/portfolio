@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { lockScroll, prefersReducedMotion, unlockScroll } from "../lib/motion";
 
 /**
- * Opening story, typed character by character (~3s): a terminal connects,
+ * Opening story, typed character by character (~2.5s): a terminal connects,
  * says hello, traces the network, and identifies the subject; the photo goes
  * from a blurred signal to a locked target. Plays on every page load, skippable
  * (button / any key / click), never shown under reduced motion.
@@ -15,12 +15,10 @@ type Tone = "dim" | "base" | "white" | "cyan" | "green";
 type Line = { text: string; tone?: Tone; pause: number; progress?: number; cue?: "signal" | "match" };
 
 const SCRIPT: Line[] = [
-  { text: "$ ssh analyst@ops-center", tone: "dim", pause: 80 },
-  { text: "> hello, hacker.", tone: "white", pause: 220 },
+  { text: "> hello, user.", tone: "white", pause: 260 },
   { text: "> scanning public networks", pause: 380, progress: 340, cue: "signal" },
-  { text: "> match found: OCANDO, GRECIA", tone: "cyan", pause: 380, cue: "match" },
-  { text: "> status: OPEN TO SOC ROLES", tone: "green", pause: 160 },
-  { text: "> opening profile ...", tone: "white", pause: 200 },
+  { text: "> match found: OCANDO, GRECIA", tone: "cyan", pause: 420, cue: "match" },
+  { text: "> opening profile ...", tone: "white", pause: 220 },
 ];
 
 // Timeline: when each line starts typing, and when it's fully typed
