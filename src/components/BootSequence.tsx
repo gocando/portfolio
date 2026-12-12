@@ -1,35 +1,32 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { lockScroll, prefersReducedMotion, unlockScroll } from "../lib/motion";
-import { COORDS } from "../data/profile";
 
 /**
- * Opening story, typed character by character (~4.5s): a terminal connects,
+ * Opening story, typed character by character (~3s): a terminal connects,
  * says hello, traces the network, and identifies the subject; the photo goes
  * from a blurred signal to a locked target. Plays on every page load, skippable
  * (button / any key / click), never shown under reduced motion.
  * Replay: window.dispatchEvent(new Event("replay-boot")). Skip entirely: ?noboot in the URL.
  */
-const CHAR_MS = 9;
-const EXIT_MS = 450;
+const CHAR_MS = 7;
+const EXIT_MS = 400;
 
 type Tone = "dim" | "base" | "white" | "cyan" | "green";
 type Line = { text: string; tone?: Tone; pause: number; progress?: number; cue?: "signal" | "match" };
 
 const SCRIPT: Line[] = [
-  { text: "$ ssh analyst@ops-center", tone: "dim", pause: 120 },
-  { text: "> hello, hacker.", tone: "white", pause: 320 },
-  { text: "> scanning public networks", pause: 520, progress: 480 },
-  { text: "> signal acquired. triangulating ...", pause: 380, cue: "signal" },
-  { text: `> location: orlando, fl  [${COORDS}]`, pause: 160 },
-  { text: "> match found: OCANDO, GRECIA", tone: "cyan", pause: 480, cue: "match" },
-  { text: "> status: OPEN TO SOC ROLES", tone: "green", pause: 260 },
-  { text: "> opening profile ...", tone: "white", pause: 380 },
+  { text: "$ ssh analyst@ops-center", tone: "dim", pause: 80 },
+  { text: "> hello, hacker.", tone: "white", pause: 220 },
+  { text: "> scanning public networks", pause: 380, progress: 340, cue: "signal" },
+  { text: "> match found: OCANDO, GRECIA", tone: "cyan", pause: 380, cue: "match" },
+  { text: "> status: OPEN TO SOC ROLES", tone: "green", pause: 160 },
+  { text: "> opening profile ...", tone: "white", pause: 200 },
 ];
 
 // Timeline: when each line starts typing, and when it's fully typed
 type Timed = Line & { start: number; typed: number };
 const TIMELINE: Timed[] = (() => {
-  let t = 150;
+  let t = 100;
   return SCRIPT.map((l) => {
     const start = t;
     const typed = start + l.text.length * CHAR_MS;

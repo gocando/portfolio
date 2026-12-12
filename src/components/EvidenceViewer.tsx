@@ -21,10 +21,10 @@ export default function EvidenceViewer({
 }) {
   const node = nodes[index];
   const n = node.items.length;
-  // Small sets (≤ 4) sit side by side on a shallow arc so every item is visible at once;
-  // larger sets use the full rotating ring.
-  const arc = n <= 4;
-  const step = arc ? 24 : 360 / n;
+  // Small sets (≤ 6) sit side by side on a shallow arc so every item is visible at once
+  // (a flat grid on narrow screens); larger sets use the full rotating ring.
+  const arc = n <= 6;
+  const step = arc ? (n <= 4 ? 24 : 11) : 360 / n;
   const minA = -(n - 1) * step; // arc mode: angle range [minA, 0]
   const clampA = useCallback((a: number) => (arc ? Math.min(0, Math.max(minA, a)) : a), [arc, minA]);
   const startA = arc ? -Math.floor((n - 1) / 2) * step : 0;
@@ -38,6 +38,7 @@ export default function EvidenceViewer({
   const [front, setFront] = useState(0);
   const [list, setList] = useState(false);
   const [dims, setDims] = useState({ w: 240, r: 420 });
+  const flat = arc && n > 3 && typeof window !== "undefined" && (window.innerWidth - 48) / (n + 0.4) < 95;
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // ring radius from card width and count (cards don't overlap)
@@ -47,6 +48,7 @@ export default function EvidenceViewer({
       let w = Math.round(Math.min(small ? 140 : 240, window.innerHeight * (small ? 0.22 : 0.25)));
       if (arc) {
         w = Math.round(Math.min(w, (window.innerWidth - 48) / (n + 0.4)));
+        if (w < 95) w = Math.round(Math.min(150, (window.innerWidth - 56) / 3)); // flat grid, 3 per row
         setDims({ w, r: (w / 2 + (small ? 8 : 18)) / Math.sin(((step / 2) * Math.PI) / 180) });
         return;
       }
@@ -163,6 +165,26 @@ export default function EvidenceViewer({
               <li key={s} className="border border-cyan-300/[0.15] bg-[#050c15]/90 px-3 py-3">
                 <span className="block font-mono text-[10px] tracking-[0.2em] text-white/55">ITEM {String(i + 1).padStart(2, "0")}</span>
                 <span className="mt-1 block font-display text-xl uppercase leading-tight text-white">{s}</span>
+              </li>
+            ))}
+          </ul>
+        ) : flat ? (
+          <ul className="mx-auto grid grid-cols-3 gap-2 px-4 py-6">
+            {node.items.map((s, i) => (
+              <li key={s}>
+                <button
+                  type="button"
+                  onClick={() => (target.current = -i * step)}
+                  aria-pressed={i === front}
+                  className={`evidence-card w-full text-left ${i === front ? "is-front" : "opacity-70"}`}
+                  style={{ width: dims.w, height: dims.w * 1.15 }}
+                >
+                  <span className="font-mono text-[9px] tracking-[0.18em] text-white/55">
+                    {String(i + 1).padStart(2, "0")}/{String(n).padStart(2, "0")}
+                  </span>
+                  <span className="flex flex-1 items-center font-display text-[16px] font-semibold uppercase leading-[0.95] text-white">{s}</span>
+                  <span aria-hidden className="evidence-barcode block h-4" />
+                </button>
               </li>
             ))}
           </ul>
