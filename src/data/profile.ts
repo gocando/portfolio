@@ -110,7 +110,7 @@ export const COURSEWORK_OTHER = [
 /* ---------- File index: every page of the site ---------- */
 export type FileEntry = {
   code: string; // "01"
-  path: string; // "/dossier"
+  path: string; // "/profile"
   name: string; // cinematic name
   plain: string; // recruiter-friendly name
   blurb: string;
@@ -118,10 +118,10 @@ export type FileEntry = {
 };
 
 export const FILES: FileEntry[] = [
-  { code: "01", path: "/dossier", name: "Dossier", plain: "About", blurb: "Subject profile, goals and focus areas.", meta: "1 subject" },
-  { code: "02", path: "/log", name: "Field Log", plain: "Experience", blurb: "Timestamped record of assignments.", meta: `${JOBS.length} entries` },
-  { code: "03", path: "/cases", name: "Case Files", plain: "Projects", blurb: "Security operations and software builds.", meta: `${PROJECTS.length} cases` },
-  { code: "04", path: "/inventory", name: "Inventory", plain: "Skills", blurb: "Homelab tools, concepts and languages.", meta: `${SKILLS.length} nodes` },
-  { code: "05", path: "/credentials", name: "Credentials", plain: "Education", blurb: "Degree, honors, certifications and next steps.", meta: "3 records" },
-  { code: "06", path: "/contact", name: "Secure Channel", plain: "Contact", blurb: "Open a line to the subject.", meta: "online" },
+  { code: "01", path: "/profile", name: "Profile", plain: "Dossier", blurb: "Who I am, my goals and focus areas.", meta: "1 subject" },
+  { code: "02", path: "/experience", name: "Experience", plain: "Field Log", blurb: "Work history and current role.", meta: `${JOBS.length} entries` },
+  { code: "03", path: "/projects", name: "Projects", plain: "Case Files", blurb: "Cybersecurity and software projects.", meta: `${PROJECTS.length} cases` },
+  { code: "04", path: "/skills", name: "Skills", plain: "Inventory", blurb: "Tools, concepts and languages.", meta: `${SKILLS.length} nodes` },
+  { code: "05", path: "/education", name: "Education", plain: "Credentials", blurb: "Degree, honors, certifications and next steps.", meta: "3 records" },
+  { code: "06", path: "/contact", name: "Contact", plain: "Secure Channel", blurb: "Email, LinkedIn, GitHub and resume.", meta: "online" },
 ];

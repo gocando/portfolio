@@ -25,8 +25,8 @@ export default function Cases() {
     <>
       <PageHeader
         code="03"
-        name="Case Files"
-        plain="Projects"
+        name="Projects"
+        plain="Case Files"
         meta={[
           ["CASES", String(PROJECTS.length)],
           ["SECTORS", "SECURITY · SOFTWARE"],
@@ -73,7 +73,7 @@ export default function Cases() {
           ))}
         </div>
       </div>
-      <FileNav path="/cases" />
+      <FileNav path="/projects" />
     </>
   );
 }

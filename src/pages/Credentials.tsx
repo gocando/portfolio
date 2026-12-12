@@ -7,8 +7,8 @@ export default function Credentials() {
     <>
       <PageHeader
         code="05"
-        name="Credentials"
-        plain="Education"
+        name="Education"
+        plain="Credentials"
         meta={[
           ["RECORDS", "03"],
           ["COMPLETED", "01"],
@@ -81,7 +81,7 @@ export default function Credentials() {
           </div>
         </Reveal>
       </div>
-      <FileNav path="/credentials" />
+      <FileNav path="/education" />
     </>
   );
 }

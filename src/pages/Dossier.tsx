@@ -6,8 +6,8 @@ export default function Dossier() {
     <>
       <PageHeader
         code="01"
-        name="Dossier"
-        plain="About"
+        name="Profile"
+        plain="Dossier"
         meta={[
           ["RECORD", "SUBJECT PROFILE"],
           ["FIELDS", "10"],
@@ -18,7 +18,7 @@ export default function Dossier() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SubjectDossier />
       </div>
-      <FileNav path="/dossier" />
+      <FileNav path="/profile" />
     </>
   );
 }

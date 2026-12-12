@@ -35,8 +35,8 @@ export default function CaseDetail() {
         code={id.replace("CASE-", "")}
         name={p.title}
         plain={p.subtitle}
-        crumb={{ label: "CASE FILES", to: "/cases" }}
-        title={`${p.title} · Case Files`}
+        crumb={{ label: "PROJECTS", to: "/projects" }}
+        title={`${p.title} · Projects`}
         meta={[
           ["CASE", id],
           ["STATUS", "CLOSED"],
@@ -173,19 +173,19 @@ export default function CaseDetail() {
         <div className="grid gap-3 font-mono text-[11px] tracking-[0.14em] sm:grid-cols-3">
           <div>
             {prev && (
-              <FileLink to={`/cases/${prev.key}`} className="group block border border-white/[0.07] px-4 py-3 hover:border-cyan-300/40">
+              <FileLink to={`/projects/${prev.key}`} className="group block border border-white/[0.07] px-4 py-3 hover:border-cyan-300/40">
                 <span className="text-white/50">← {caseId(i)}</span>
                 <span className="mt-1 block font-display text-xl uppercase tracking-normal text-white group-hover:text-cyan-200">{prev.title}</span>
               </FileLink>
             )}
           </div>
-          <FileLink to="/cases" className="group block border border-white/[0.07] px-4 py-3 text-center hover:border-cyan-300/40">
+          <FileLink to="/projects" className="group block border border-white/[0.07] px-4 py-3 text-center hover:border-cyan-300/40">
             <span className="text-white/50">RETURN TO</span>
-            <span className="mt-1 block font-display text-xl uppercase tracking-normal text-white group-hover:text-cyan-200">All case files</span>
+            <span className="mt-1 block font-display text-xl uppercase tracking-normal text-white group-hover:text-cyan-200">All projects</span>
           </FileLink>
           <div>
             {next && (
-              <FileLink to={`/cases/${next.key}`} className="group block border border-white/[0.07] px-4 py-3 text-right hover:border-cyan-300/40">
+              <FileLink to={`/projects/${next.key}`} className="group block border border-white/[0.07] px-4 py-3 text-right hover:border-cyan-300/40">
                 <span className="text-white/50">{caseId(i + 2)} →</span>
                 <span className="mt-1 block font-display text-xl uppercase tracking-normal text-white group-hover:text-cyan-200">{next.title}</span>
               </FileLink>

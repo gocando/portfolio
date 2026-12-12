@@ -15,8 +15,8 @@ export default function Inventory() {
     <>
       <PageHeader
         code="04"
-        name="Inventory"
-        plain="Skills"
+        name="Skills"
+        plain="Inventory"
         meta={[
           ["NODES", String(SKILLS.length)],
           ["ITEMS", String(total)],
@@ -90,7 +90,7 @@ export default function Inventory() {
       </div>
 
       {open !== null && <EvidenceViewer nodes={SKILLS} index={open} onIndex={setOpen} onClose={close} />}
-      <FileNav path="/inventory" />
+      <FileNav path="/skills" />
     </>
   );
 }

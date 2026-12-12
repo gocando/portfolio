@@ -35,7 +35,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       if (busy.current) return;
       busy.current = true;
       clear();
-      const text = `> accessing ${to === "/" ? "/profile" : to} ...`;
+      const text = `> accessing ${to === "/" ? "/home" : to} ...`;
       setFading(false);
       setLine("");
       const step = TYPE_MS / text.length;

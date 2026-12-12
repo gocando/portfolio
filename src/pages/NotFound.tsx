@@ -14,10 +14,10 @@ export default function NotFound() {
       </p>
       <div className="mt-8 flex flex-wrap gap-3 font-mono text-[12px] tracking-[0.14em]">
         <FileLink to="/" className="btn-ops btn-ops-primary">
-          RETURN TO PROFILE
+          RETURN HOME
         </FileLink>
-        <FileLink to="/cases" className="btn-ops">
-          OPEN CASE FILES
+        <FileLink to="/projects" className="btn-ops">
+          VIEW PROJECTS
         </FileLink>
       </div>
     </section>

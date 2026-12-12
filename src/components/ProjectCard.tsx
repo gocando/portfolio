@@ -32,7 +32,7 @@ export default function CaseCard({ p, caseNo }: { p: Project; caseNo: number }) 
 
   return (
     <FileLink
-      to={`/cases/${p.key}`}
+      to={`/projects/${p.key}`}
       className="file-tab group relative flex h-full flex-col overflow-hidden border border-cyan-300/[0.12] bg-[#050c15]/85"
     >
       <div className="relative h-48 overflow-hidden border-b border-cyan-300/[0.08] bg-black/40 sm:h-52">
@@ -71,7 +71,7 @@ export default function CaseCard({ p, caseNo }: { p: Project; caseNo: number }) 
           {more > 0 && <span className="tag text-white/50">+{more}</span>}
         </div>
         <p className="mt-auto pt-5 font-mono text-[11px] tracking-[0.2em] text-cyan-300/85">
-          OPEN CASE FILE <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          VIEW PROJECT <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
         </p>
       </div>
     </FileLink>

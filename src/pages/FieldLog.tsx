@@ -7,8 +7,8 @@ export default function FieldLog() {
     <>
       <PageHeader
         code="02"
-        name="Field Log"
-        plain="Experience"
+        name="Experience"
+        plain="Field Log"
         meta={[
           ["SOURCE", "CAREER.LOG"],
           ["ENTRIES", String(JOBS.length).padStart(2, "0")],
@@ -30,7 +30,7 @@ export default function FieldLog() {
         </div>
         <IncidentLog jobs={JOBS} />
       </div>
-      <FileNav path="/log" />
+      <FileNav path="/experience" />
     </>
   );
 }

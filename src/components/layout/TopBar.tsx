@@ -105,7 +105,7 @@ export default function TopBar() {
           <nav aria-label="Files" className="relative px-5 py-6">
             <FileLink to="/" className="block border-b border-white/[0.06] py-4">
               <span className="font-mono text-[11px] tracking-widest text-white/55">00</span>
-              <span className="ml-3 font-display text-3xl uppercase text-white">Profile</span>
+              <span className="ml-3 font-display text-3xl uppercase text-white">Home</span>
             </FileLink>
             {FILES.map((f) => (
               <FileLink key={f.path} to={f.path} className="block border-b border-white/[0.06] py-4">

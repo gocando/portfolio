@@ -22,8 +22,8 @@ export default function Contact() {
     <>
       <PageHeader
         code="06"
-        name="Secure Channel"
-        plain="Contact"
+        name="Contact"
+        plain="Secure Channel"
         meta={[
           ["LANGUAGES", "EN · ES · FR"],
           ["UPLINKS", "04"],

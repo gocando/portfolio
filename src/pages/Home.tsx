@@ -99,14 +99,14 @@ export default function Home() {
             </dl>
 
             <div className="mt-9 flex flex-wrap items-center gap-3 font-mono text-[12px] tracking-[0.14em]">
-              <FileLink to="/cases" className="btn-ops btn-ops-primary">
-                OPEN CASE FILES →
+              <FileLink to="/projects" className="btn-ops btn-ops-primary">
+                VIEW PROJECTS →
               </FileLink>
               <a href={RESUME} target="_blank" rel="noreferrer" className="btn-ops">
                 DOWNLOAD RESUME
               </a>
               <FileLink to="/contact" className="px-2 py-3 text-cyan-300 hover:text-cyan-100">
-                SECURE CHANNEL ↗
+                CONTACT ↗
               </FileLink>
             </div>
           </div>

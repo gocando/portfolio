@@ -21,7 +21,7 @@ export default function PageHeader({
   crumb?: { label: string; to: string };
   title?: string;
 }) {
-  usePageTitle(title ?? `${name} · ${plain}`);
+  usePageTitle(title ?? name);
   return (
     <header className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-14 md:pt-20 pb-10 md:pb-12">
       <p className="font-mono text-[11px] tracking-[0.18em] text-white/50">
@@ -73,7 +73,7 @@ export default function PageHeader({
   );
 }
 
-/** Previous / next file + return to profile, at the bottom of each page. */
+/** Previous / next file + return home, at the bottom of each page. */
 export function FileNav({ path }: { path: string }) {
   const i = FILES.findIndex((f) => f.path === path);
   const prev = i > 0 ? FILES[i - 1] : null;
@@ -94,7 +94,7 @@ export function FileNav({ path }: { path: string }) {
         </div>
         <FileLink to="/" className="group block rounded border border-white/[0.07] px-4 py-3 text-center hover:border-cyan-300/40">
           <span className="text-white/55">RETURN TO</span>
-          <span className="mt-1 block font-display text-xl uppercase tracking-normal text-white group-hover:text-cyan-200">Profile</span>
+          <span className="mt-1 block font-display text-xl uppercase tracking-normal text-white group-hover:text-cyan-200">Home</span>
         </FileLink>
         <div>
           {next && (

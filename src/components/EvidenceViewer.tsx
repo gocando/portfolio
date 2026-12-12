@@ -21,7 +21,13 @@ export default function EvidenceViewer({
 }) {
   const node = nodes[index];
   const n = node.items.length;
-  const step = 360 / n;
+  // Small sets (≤ 4) sit side by side on a shallow arc so every item is visible at once;
+  // larger sets use the full rotating ring.
+  const arc = n <= 4;
+  const step = arc ? 24 : 360 / n;
+  const minA = -(n - 1) * step; // arc mode: angle range [minA, 0]
+  const clampA = useCallback((a: number) => (arc ? Math.min(0, Math.max(minA, a)) : a), [arc, minA]);
+  const startA = arc ? -Math.floor((n - 1) / 2) * step : 0;
 
   const ringRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -38,21 +44,26 @@ export default function EvidenceViewer({
   useEffect(() => {
     const calc = () => {
       const small = window.innerWidth < 640;
-      const w = Math.round(Math.min(small ? 140 : 240, window.innerHeight * (small ? 0.22 : 0.25)));
+      let w = Math.round(Math.min(small ? 140 : 240, window.innerHeight * (small ? 0.22 : 0.25)));
+      if (arc) {
+        w = Math.round(Math.min(w, (window.innerWidth - 48) / (n + 0.4)));
+        setDims({ w, r: (w / 2 + (small ? 8 : 18)) / Math.sin(((step / 2) * Math.PI) / 180) });
+        return;
+      }
       const r = Math.max(w * 1.5, (w / 2 + 24) / Math.tan(Math.PI / Math.max(n, 3)));
       setDims({ w, r: Math.min(r, small ? 280 : Math.max(440, window.innerWidth * 0.52)) });
     };
     calc();
     window.addEventListener("resize", calc);
     return () => window.removeEventListener("resize", calc);
-  }, [n]);
+  }, [n, arc, step]);
 
   // reset when switching node
   useEffect(() => {
-    angle.current = 0;
+    angle.current = startA;
     target.current = null;
-    setFront(0);
-  }, [index]);
+    setFront(Math.round(-startA / step));
+  }, [index, startA, step]);
 
   // render loop: auto-rotate, ease to snap target, depth-shade cards
   useEffect(() => {
@@ -71,7 +82,7 @@ export default function EvidenceViewer({
           angle.current = target.current;
           target.current = null;
         }
-      } else if (!paused.current && !drag.current && !reduced) {
+      } else if (!arc && !paused.current && !drag.current && !reduced) {
         angle.current -= dt * 0.012; // slow drift
       }
       const a = angle.current;
@@ -80,7 +91,7 @@ export default function EvidenceViewer({
         if (!el) return;
         const rel = (((i * step + a) % 360) + 540) % 360 - 180; // -180..180, 0 = facing viewer
         const facing = Math.cos((rel * Math.PI) / 180); // 1 front, -1 back
-        el.style.opacity = String(0.18 + 0.82 * Math.max(0, facing) ** 1.4);
+        el.style.opacity = arc ? String(rel > -step / 2 && rel < step / 2 ? 1 : 0.7) : String(0.18 + 0.82 * Math.max(0, facing) ** 1.4);
         el.style.filter = facing > 0.92 ? "none" : `saturate(${0.4 + 0.6 * Math.max(0, facing)})`;
       });
       const f = ((Math.round(-a / step) % n) + n) % n;
@@ -92,14 +103,14 @@ export default function EvidenceViewer({
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [list, dims.r, n, step]);
+  }, [list, dims.r, n, step, arc]);
 
   const turn = useCallback(
     (dir: 1 | -1) => {
       const base = target.current ?? Math.round(angle.current / step) * step;
-      target.current = base - dir * step;
+      target.current = clampA(base - dir * step);
     },
-    [step]
+    [step, clampA]
   );
 
   // keyboard + scroll lock + focus
@@ -171,7 +182,7 @@ export default function EvidenceViewer({
             }}
             onPointerMove={(e) => {
               if (!drag.current) return;
-              angle.current = drag.current.a + (e.clientX - drag.current.x) * 0.35;
+              angle.current = clampA(drag.current.a + (e.clientX - drag.current.x) * (arc ? 0.12 : 0.35));
             }}
             onPointerUp={() => {
               drag.current = null;
@@ -185,6 +196,7 @@ export default function EvidenceViewer({
                   ref={(el) => {
                     cardsRef.current[i] = el;
                   }}
+                  onClick={arc ? () => (target.current = -i * step) : undefined}
                   className={`evidence-card absolute ${i === front ? "is-front" : ""}`}
                   style={{
                     width: dims.w,
@@ -193,10 +205,10 @@ export default function EvidenceViewer({
                     top: (-dims.w * 1.25) / 2,
                     transform: `rotateY(${i * step}deg) translateZ(${dims.r}px)`,
                   }}
-                  aria-hidden={i !== front}
+                  aria-hidden={!arc && i !== front}
                 >
                   <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] text-white/55 sm:text-[10px]">
-                    <span>{code}</span>
+                    {dims.w >= 130 && <span>{code}</span>}
                     <span>
                       {String(i + 1).padStart(2, "0")}/{String(n).padStart(2, "0")}
                     </span>
@@ -205,7 +217,7 @@ export default function EvidenceViewer({
                     <span className="font-display text-[22px] font-semibold uppercase leading-[0.95] text-white sm:text-[34px]">{s}</span>
                   </div>
                   <div aria-hidden className="evidence-barcode h-5" />
-                  <p className="mt-1.5 font-mono text-[9px] tracking-[0.18em] text-cyan-300/80 sm:text-[10px]">EVIDENCE · LOGGED</p>
+                  {dims.w >= 130 && <p className="mt-1.5 font-mono text-[9px] tracking-[0.18em] text-cyan-300/80 sm:text-[10px]">EVIDENCE · LOGGED</p>}
                 </div>
               ))}
             </div>
@@ -225,7 +237,7 @@ export default function EvidenceViewer({
               <button type="button" onClick={() => turn(-1)} aria-label="Previous item" className="btn-ops px-4 py-2.5">
                 ◀
               </button>
-              <span className="hidden text-white/55 sm:inline">DRAG OR USE ← → TO ROTATE</span>
+              <span className="hidden text-white/55 sm:inline">{arc ? "CLICK OR USE ← → TO SELECT" : "DRAG OR USE ← → TO ROTATE"}</span>
               <button type="button" onClick={() => turn(1)} aria-label="Next item" className="btn-ops px-4 py-2.5">
                 ▶
               </button>
