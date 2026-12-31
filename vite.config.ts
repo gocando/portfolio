@@ -2,6 +2,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
+import { createHash } from 'node:crypto'
 
 /** Preload the fonts used above the fold so headings don't wait for the CSS to be parsed. */
 function preloadFonts(): Plugin {
@@ -27,7 +28,45 @@ function preloadFonts(): Plugin {
   }
 }
 
+/**
+ * Content Security Policy for the production build. GitHub Pages can't send custom headers,
+ * so the policy goes in a <meta> tag. Inline scripts are allowed only by their exact SHA-256
+ * hash, computed here from the final HTML. Skipped for the dev server and the preview build.
+ */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'csp-meta',
+    enforce: 'post',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        if (process.env.VITE_MEMORY_ROUTER) return html
+        const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(
+          (m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`,
+        )
+        const policy = [
+          "default-src 'self'",
+          `script-src 'self' ${hashes.join(' ')}`.trim(),
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data:",
+          "font-src 'self'",
+          "connect-src 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'none'",
+          'upgrade-insecure-requests',
+        ].join('; ')
+        return html.replace(
+          /<meta charset="UTF-8" \/>/i,
+          (m) => `${m}\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />`,
+        )
+      },
+    },
+  }
+}
+
 export default defineConfig({
   base: '/', // <-- important
-  plugins: [react(), tailwind(), preloadFonts()],
+  plugins: [react(), tailwind(), preloadFonts(), contentSecurityPolicy()],
 })
